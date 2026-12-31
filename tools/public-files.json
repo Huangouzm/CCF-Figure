@@ -122,6 +122,9 @@
     "tools/verify-trials.js"
   ],
   "assets": {
+    "docs/images/app-icon.png": "01afb14574121ab78ea7f22259d03eeae49dc4792e1d527843d322c56c438e14",
+    "docs/images/edited-branch.png": "b4babed28d5e4181b78fa5171ee4e0e02fd00bf024c23c84510f7b2e5eecf63b",
+    "docs/images/editor.png": "52f91d9fd49f0c8df7ac91e9da701eefcfbfbb3160e13869489aa569a544e99d",
     "examples/Fusion-Project/.ccf/resources/initial.json": "53d872e4df48dda3a36a9621ccb2e12b7bb928d8c40df198614a149f535918ef",
     "examples/Fusion-Project/.ccf/resources/style.json": "239bc2fe9766692807c73ae46209aa6d0dcaa9ee2bb7c00ff4076a0034bca300",
     "examples/Fusion-Project/.ccf/resources/submission.json": "2df3193462f94e67f8698b865ffb64edfe74f03abb1aa9a3191e285507e49015",

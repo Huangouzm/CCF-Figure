@@ -1,56 +1,109 @@
-# CCF-Figure · v0.7.2
+<h1 align="center">
+  <img src="docs/images/app-icon.png" alt="" width="72" height="72"><br>
+  CCF-Figure
+</h1>
 
-本地科研绘图软件。可以从一张可编辑的 `.sfig` 开始，也可以按论文组织图稿、共用组件与主题、保存命名版本，再批量导出带 LaTeX 引用的插图。
+<p align="center">
+  <strong>在本地绘制和修改论文插图</strong><br>
+  从内置模板开始，或用自己的 AI 把参考图变成可编辑的初稿。<br>
+  Windows · macOS · Linux　｜　免安装 · 无需登录 · 离线编辑与导出
+</p>
 
-**Mac 桌面版**　双击项目根目录的 `CCF-Figure.app`。如使用桌面压缩包，请先解压。针对 Apple 芯片构建，最低目标为 macOS 13。应用使用本地临时签名，没有开发者公证。
+<p align="center">
+  <a href="https://github.com/Huangouzm/CCF-Figure/archive/refs/heads/main.zip"><strong>↓ 下载离线版 ZIP</strong></a>
+  &nbsp; · &nbsp; <a href="#用自己的-ai-转图">用自己的 AI 转图</a>
+  &nbsp; · &nbsp; <a href="#保存与导出">保存与导出</a>
+  &nbsp; · &nbsp; <a href="docs/use.md">使用手册</a>
+</p>
 
-**离线网页版**　双击 [index.html](index.html)。源码包自带这个可直接运行的单文件版本，桌面应用可按[构建方法](docs/deploy.md)生成。两个版本均无需登录、启动服务或配置模型，草稿各自保存在本机。
+<p align="center">解压 ZIP 后，用 Chrome 或 Edge 打开 <code>CCF-Figure-main</code> 里的 <code>index.html</code>。</p>
 
-**典型图库**　打开「Transformer · Attention Is All You Need」即可预览、编辑或复制[编码器与解码器](examples/transformer.sfig)和[缩放点积注意力与多头注意力](examples/transformer-attention.sfig)。两个版本均自带这套图。导入的图集、模板目录和个人模板请在「个人模板库」管理。
+![在 CCF-Figure 中选中 Fusion 框架图中间一行的 Tokenizer，右侧显示可编辑的文字、字号和颜色](docs/images/editor.png)
 
-![三路输入的活动分类教学样例](references/fusion.png)
+## 先改一张图
 
-**个人项目请存放在源码目录以外。** 可以从工作台选择任意独立的论文目录。需要在源码树内临时工作时，请用已忽略的 `userdata/`。分享软件前请阅读[个人数据和源码分发说明](docs/privacy.md)。
+1. 在工作台的「从示例开始」中点击 **Fusion**，打开上图。
+2. 右键点击中间紫色分支的 **Tokenizer**，选择「编辑文字…」，改成 `Token Mapper`。上下两条分支保持原样。
+3. 点「保存」得到 `.sfig` 图稿。下次点「打开」就能接着改，分组和连线都会保留。
 
-## 体验一篇论文的配图流程
+想从经典论文配图开始？进入 **典型图库 → Transformer · Attention Is All You Need**，点选架构图或注意力机制图，再点「预览编辑」。你可以另存自己的版本，内置模板保持原样。
 
-1. 在工作台点 **体验 Fusion 项目**。每次创建独立的本机副本，含六张图、三份命名版本、一个带连线的组件和五个论文条目。需要在 Finder 中管理时，复制[示例项目目录](examples/Fusion-Project/README.md)，连同隐藏的 `.ccf` 一起复制，再点「打开文件夹」。
-2. 在「我的项目」中选中两张图，点「分屏编辑」即可跨图复制选区。
-3. 右键点击项目中的图稿，选择「存为个人模板」。从「个人模板库」使用模板时会创建独立副本。
-4. 迁移时用项目备份 ZIP，或复制整个项目文件夹。完整投稿包只含交付物。首次在已有文件夹写入管理信息时会提示确认。浏览器本机副本不会自动写入 Finder，清理网站数据前请先备份。
+## 用自己的 AI 转图
 
-## 只编辑一张图
+AI 根据左边的参考图生成了 **24 个可编辑对象**。导入后，只把 **GELU** 改成紫底白字的 **SiLU**，就得到了右图。两条分支和七条连线都保留了。
 
-1. 在工作台「从示例开始」点击 [Fusion](examples/fusion.sfig)。点画布下方「对照」并排查看[教学预览图](references/fusion.png)和可编辑图稿。
-2. 右键点文字分支的紫色 Tokenizer，选「编辑文字…」。也可以在图层栏搜索 `tokenizer`，用 ID 区分文字、运动信号和图像三个分支。拖动 TextEncoder 模块，两端绑定的箭头会跟随。
-3. 右键点画布空白处插入文字或模块。Shift 加选后右键编组。在图层栏右键可重命名、隐藏、锁定或导出选区。点左上加号新建图稿，「科研组件」可插入公式、网络和数据图表。
-4. 点「保存」保留可继续编辑的 .sfig。点「导出」选择 SVG、PDF 或 PNG。中文 PDF 需要含相应字形的静态 TTF，或使用打印功能。请按目标栏宽复核字号和线宽。
-5. 使用外部 AI 时，自行决定模型和要分享的内容。「AI 协作」可复制说明和选区，或预览返回的局部修改。「源文件」可导入完整 JSON。工具不会自动上传图稿。
+| 参考图片 | 编辑后导出的图片 |
+| :---: | :---: |
+| ![双分支编码器，局部分支使用 GELU](references/branches.png) | ![局部分支改为紫底白字的 SiLU，全局分支保持原样](docs/images/edited-branch.png) |
 
-## 帮助与验收
+**直接试改**　在编辑器里点「打开」，选择下载包中的 [`trials/read1/first.sfig`](trials/read1/first.sfig)。这是 AI 生成的初稿，双击 **GELU** 就能改字。
 
-| 需要 | 入口 |
-|---|---|
-| 桌面应用、原生菜单及签名 | [Mac 操作说明](desktop/README.md) |
-| 图集、分屏、文件身份、备份与恢复 | [本地项目指南](docs/projects.md) |
-| 角色色、组件、参考图、命名版本 | [项目资源指南](docs/resources.md) |
-| 论文排序、预检、增量更新与引用 | [论文交付指南](docs/paper.md) |
-| 操作、快捷键、草稿和复用 | [使用手册](docs/use.md) |
-| 公式、结构组件、真实表格 | [LaTeX](docs/formula.md) · [科研组件及 CSV](docs/science.md) |
-| 投稿尺寸、字体与裁剪 | [导出指南](docs/export.md) |
-| 自选模型协作 | [通用 Prompt](ai/Prompt.md) · [简明说明](ai/guide.md) · [独立 Skill](ai/ccf-figure/SKILL.md) |
-| 格式和自动化 | [中文规范](docs/format.md) · [完整 Schema](schema/sfig.schema.json) · [补丁 Schema](schema/patch.schema.json) · [CLI](bin/sfig.js) |
-| 开发和离线部署 | [部署及复测](docs/deploy.md) · [第三方许可](THIRD-PARTY-NOTICES.txt) |
-| 复测与分发 | [回归测试](docs/deploy.md) · [首次生成试验](reports/trials.md) · [分发文件清单](tools/public-files.json) |
+### 换成你自己的参考图
 
-## 可编辑样例
+1. 在工作台点「新建图稿」，再点 **AI 协作 → 复制 Prompt 和说明**。里面已经包含图稿格式，无需自己编写。
+2. 打开你常用的读图 AI，附上参考图，粘贴刚才复制的内容，再加上这段话。
 
-Transformer 图集按 Vaswani 等人的 [Attention Is All You Need](https://arxiv.org/pdf/1706.03762)（NeurIPS 2017，图 1、图 2）重绘。引用时请标明原论文及图号。论文首页的图表转载声明限于注明出处的新闻或学术作品。公开分发软件前请另行核实图稿授权。
+    ```text
+    请选择「按参考图复现」，保留原图比例、文字和箭头方向。
+    每个模块都要能单独编辑，按分支分组。
+    不要从截图猜测精确的实验数值，无法确认的请标为待核对。
+    只返回完整的 SFig JSON，不要附加解释或代码框。
+    ```
 
-[Fusion](examples/fusion.sfig) · [研究动机](examples/motivation.sfig) · [注意力机制](examples/attention.sfig) · [双分支编码器](examples/branches.sfig) · [残差网络](examples/network.sfig) · [多变量预测](examples/forecast.sfig) · [消融结果](examples/ablation.sfig) · [最小文件](examples/minimal.sfig) · [有意损坏的反例](examples/invalid.txt)
+3. 复制 AI 返回的完整内容。在编辑器点 **源文件**，替换文本框中的全部内容，点 **应用到画布**。
+4. 对照原图检查标签、箭头方向和分组。若校验失败，把错误提示发回给 AI，请它修正并重新返回完整内容。
 
-图稿和曲线均为教学材料，不能作为实验结果。三次独立生成试验的首稿保存在 trials，选区补丁测试另用人工编写的固定样例。兼容性以 SFig 1.0 公开规范和回归测试为准。
+直接插入 PNG 时，整张图片会作为一个对象。要分别编辑里面的文字、模块和连线，请先让 AI 按上述说明生成图稿。
 
-## 分发源码
+**隐私提示**　CCF-Figure 不会自动上传图稿。使用外部 AI 前，请确认图片、文字和实验数据可以分享。
 
-安装开发依赖后，运行 `npm run privacy` 核对隔离规则，再执行 `npm run release`。分发包只包含清单内的源码、离线页面和教学样例，不携带 Git 历史。发布前仍需检查来源、授权和收件范围。
+## 保存与导出
+
+点 **保存** 留一份能继续修改的 `.sfig` 图稿，再点 **导出** 生成用于论文或幻灯片的插图。
+
+| 格式 | 什么时候用 |
+| --- | --- |
+| **PDF** | **LaTeX 论文排版**。图形和公式可保持矢量。图中有中文时，可嵌入支持中文的静态 TTF 字体。 |
+| **SVG** | **在矢量工具中继续编辑**。保留文字和图形分组，换电脑后请检查字体。 |
+| **PNG** | **插入幻灯片或提交位图**。可选透明背景和 300 或 600 dpi。 |
+
+尺寸可以从 **单栏 85 mm** 或 **双栏 178 mm** 开始，再按目标会议或期刊的模板调整。[查看导出指南](docs/export.md)
+
+## 常用操作
+
+<details>
+<summary><strong>如何用自己的实验数据画图？</strong></summary>
+
+点击「科研组件」，选择柱状图、折线图、散点图或热力图，导入 CSV 或 TSV。已有图表可选中组件后点「编辑参数与数据」。示例里的数据仅用于演示，投稿前请换成原始实验数据并核对单位、图例和坐标轴。
+
+[数据表格式与示例](docs/science.md) · [插入 LaTeX 公式](docs/formula.md)
+
+</details>
+
+<details>
+<summary><strong>如何让 AI 只改一个分支？</strong></summary>
+
+选中要修改的对象，点「AI 协作 → 复制选区」。将复制的内容和要求交给 AI，再把结果粘回「AI 协作」。点「预览差异」核对前后效果，满意后再确认。也可以取消或在应用后撤销。
+
+[更多提示词](ai/Prompt.md) · [AI 读图说明](ai/guide.md)
+
+</details>
+
+<details>
+<summary><strong>如何复用模板，或换电脑继续工作？</strong></summary>
+
+- **我的项目** 按论文管理图稿。点项目标题旁的下载图标备份整个项目，在另一台电脑用「恢复备份」导入。
+- **个人模板库** 存放自己的常用图。右键点击项目图稿，选择「存为个人模板」。换电脑时导出图集，再导入 `.slib` 文件。
+- **典型图库** 随软件提供，无需迁移。
+
+浏览器草稿只保存在当前设备。清理浏览器数据或换电脑前，先保存图稿并备份项目。
+
+[项目管理与备份](docs/projects.md) · [个人数据存放位置](docs/privacy.md)
+
+</details>
+
+---
+
+Transformer 模板依据 Vaswani 等人的 [*Attention Is All You Need*](https://arxiv.org/pdf/1706.03762)（NeurIPS 2017，图 1、图 2）重绘。引用时请标明出处和图号。论文首页的图表转载声明限于注明出处的新闻或学术作品，其他用途请另行核实授权。
+
+[使用手册](docs/use.md) · [桌面版说明](desktop/README.md) · [第三方声明](THIRD-PARTY-NOTICES.txt)

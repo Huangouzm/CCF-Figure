@@ -104,6 +104,10 @@ figures/
 *.pptx
 
 # Only reviewed fixtures inside the following asset directories
+/docs/images/*
+!/docs/images/app-icon.png
+!/docs/images/edited-branch.png
+!/docs/images/editor.png
 /examples/*
 !/examples/ablation.sfig
 !/examples/attention.sfig
