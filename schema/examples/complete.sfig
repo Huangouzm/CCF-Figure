@@ -1,0 +1,31 @@
+{
+  "version":"1.0",
+  "name":"Two views",
+  "canvas":{"width":620,"height":240,"background":"#ffffff"},
+  "theme":{"fontFamily":"Arial","fontSize":16,"color":"#16213c","stroke":"#526483"},
+  "styles":{
+    "card":{"fill":"#e9efff","stroke":"#738cbe","radius":7,"fontWeight":700},
+    "wire":{"stroke":"#394974","strokeWidth":2}
+  },
+  "elements":[
+    {"id":"input","type":"block","x":20,"y":90,"w":110,"h":60,"styleRef":"card","text":"Sequence"},
+    {"id":"encoder","type":"group","name":"Encoder","x":180,"y":16,"children":[
+      {"id":"frame","type":"rect","w":182,"h":208,"style":{"fill":"#f8faff","radius":12,"dash":[5,4]}},
+      {"id":"title","type":"text","text":"Encoder","w":182,"h":40},
+      {"id":"views","type":"group","x":20,"y":46,"children":[
+        {"id":"local","type":"block","w":142,"h":54,"text":"Local","styleRef":"card"},
+        {"id":"global","type":"block","y":84,"w":142,"h":54,"text":"Global","styleRef":"card","style":{"fill":"#d6f8ed"}}
+      ]}
+    ]},
+    {"id":"merge","type":"ellipse","x":425,"y":95,"w":50,"h":50,"style":{"fill":"#f8faff"}},
+    {"id":"add","type":"text","x":425,"y":95,"w":50,"h":50,"text":"+","style":{"fontSize":28}},
+    {"id":"result","type":"polygon","x":536,"y":86,"points":[[0,0],[64,0],[64,68],[0,68]],"style":{"fill":"#f3f7ff"}},
+    {"id":"signal","type":"polyline","x":544,"y":100,"points":[[0,25],[12,11],[24,36],[36,19],[48,4]],"style":{"stroke":"#187763","strokeWidth":3}},
+    {"id":"top","type":"arrow","from":"input","to":"local","points":[[155,120],[155,89]],"styleRef":"wire"},
+    {"id":"bottom","type":"arrow","from":"input","to":"global","points":[[155,120],[155,173]],"styleRef":"wire"},
+    {"id":"join1","type":"arrow","from":"local","to":"merge","fromAnchor":"right","toAnchor":"top","points":[[450,89]],"styleRef":"wire"},
+    {"id":"join2","type":"arrow","from":"global","to":"merge","fromAnchor":"right","toAnchor":"bottom","points":[[450,173]],"styleRef":"wire"},
+    {"id":"out","type":"arrow","from":"merge","to":"result","styleRef":"wire"}
+  ],
+  "meta":{"description":"Schematic only"}
+}

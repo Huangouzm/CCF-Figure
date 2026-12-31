@@ -1,0 +1,5 @@
+{
+  "version":"1.0",
+  "canvas":{"width":240,"height":80},
+  "elements":[{"id":"label","type":"text","text":"Hello, SFig","x":20,"y":20,"w":200,"h":40}]
+}

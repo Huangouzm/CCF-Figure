@@ -1,0 +1,1458 @@
+{
+  "version": "1.0",
+  "name": "Scaled dot-product attention",
+  "canvas": {
+    "width": 1160,
+    "height": 636,
+    "background": "#FFFFFF"
+  },
+  "styles": {
+    "projected": {
+      "fill": "#FFFFFF",
+      "stroke": "#3564B4",
+      "strokeWidth": 1.8,
+      "radius": 8,
+      "fontSize": 23,
+      "fontWeight": 700,
+      "color": "#3564B4"
+    },
+    "flow": {
+      "stroke": "#465574",
+      "strokeWidth": 2.2
+    }
+  },
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 28,
+      "y": 22,
+      "w": 1104,
+      "h": 54,
+      "text": "Scaled dot-product attention",
+      "style": {
+        "fontSize": 32,
+        "color": "#202C47",
+        "fontWeight": 700,
+        "align": "left"
+      }
+    },
+    {
+      "id": "kind",
+      "type": "text",
+      "x": 742,
+      "y": 22,
+      "w": 390,
+      "h": 54,
+      "text": "Single head   /   5 tokens",
+      "style": {
+        "fontSize": 20,
+        "color": "#52617B",
+        "fontWeight": 400,
+        "align": "right"
+      }
+    },
+    {
+      "id": "projection",
+      "type": "group",
+      "x": 28,
+      "y": 108,
+      "w": 248,
+      "h": 430,
+      "name": "Linear projections",
+      "children": [
+        {
+          "id": "projection_frame",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 248,
+          "h": 430,
+          "style": {
+            "fill": "#EFF5FF",
+            "stroke": "#A6BEF1",
+            "strokeWidth": 1.6,
+            "radius": 14
+          }
+        },
+        {
+          "id": "projection_title",
+          "type": "text",
+          "x": 8,
+          "y": 12,
+          "w": 232,
+          "h": 40,
+          "text": "Linear projections",
+          "style": {
+            "fontSize": 22,
+            "color": "#3564B4",
+            "fontWeight": 700,
+            "align": "center"
+          }
+        },
+        {
+          "id": "projection_x",
+          "type": "block",
+          "x": 18,
+          "y": 186,
+          "w": 72,
+          "h": 60,
+          "text": "X",
+          "style": {
+            "fill": "#3564B4",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 8,
+            "fontSize": 23,
+            "fontWeight": 700,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "id": "projection_Q_label",
+          "type": "text",
+          "x": 117,
+          "y": 48,
+          "w": 110,
+          "h": 30,
+          "text": "Query",
+          "style": {
+            "fontSize": 18,
+            "color": "#52617B",
+            "fontWeight": 400,
+            "align": "center"
+          }
+        },
+        {
+          "id": "projection_Q",
+          "type": "block",
+          "x": 129,
+          "y": 82,
+          "w": 86,
+          "h": 60,
+          "text": "Q",
+          "styleRef": "projected"
+        },
+        {
+          "id": "projection_Q_flow",
+          "type": "arrow",
+          "from": "projection_x",
+          "to": "projection_Q",
+          "fromAnchor": "right",
+          "toAnchor": "left",
+          "points": [
+            [
+              109,
+              216
+            ],
+            [
+              109,
+              112
+            ]
+          ],
+          "styleRef": "flow"
+        },
+        {
+          "id": "projection_K_label",
+          "type": "text",
+          "x": 117,
+          "y": 152,
+          "w": 110,
+          "h": 30,
+          "text": "Key",
+          "style": {
+            "fontSize": 18,
+            "color": "#52617B",
+            "fontWeight": 400,
+            "align": "center"
+          }
+        },
+        {
+          "id": "projection_K",
+          "type": "block",
+          "x": 129,
+          "y": 186,
+          "w": 86,
+          "h": 60,
+          "text": "K",
+          "styleRef": "projected"
+        },
+        {
+          "id": "projection_K_flow",
+          "type": "arrow",
+          "from": "projection_x",
+          "to": "projection_K",
+          "fromAnchor": "right",
+          "toAnchor": "left",
+          "styleRef": "flow"
+        },
+        {
+          "id": "projection_V_label",
+          "type": "text",
+          "x": 117,
+          "y": 327,
+          "w": 110,
+          "h": 30,
+          "text": "Value",
+          "style": {
+            "fontSize": 18,
+            "color": "#52617B",
+            "fontWeight": 400,
+            "align": "center"
+          }
+        },
+        {
+          "id": "projection_V",
+          "type": "block",
+          "x": 129,
+          "y": 361,
+          "w": 86,
+          "h": 60,
+          "text": "V",
+          "styleRef": "projected"
+        },
+        {
+          "id": "projection_V_flow",
+          "type": "arrow",
+          "from": "projection_x",
+          "to": "projection_V",
+          "fromAnchor": "right",
+          "toAnchor": "left",
+          "points": [
+            [
+              109,
+              216
+            ],
+            [
+              109,
+              391
+            ]
+          ],
+          "styleRef": "flow"
+        }
+      ]
+    },
+    {
+      "id": "weights",
+      "type": "group",
+      "x": 332,
+      "y": 108,
+      "w": 480,
+      "h": 314,
+      "name": "Attention weights",
+      "children": [
+        {
+          "id": "weights_frame",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 480,
+          "h": 314,
+          "style": {
+            "fill": "#F3F1FF",
+            "stroke": "#C2BBF3",
+            "strokeWidth": 1.6,
+            "radius": 14
+          }
+        },
+        {
+          "id": "weights_title",
+          "type": "text",
+          "x": 20,
+          "y": 12,
+          "w": 440,
+          "h": 40,
+          "text": "Attention weights",
+          "style": {
+            "fontSize": 22,
+            "color": "#6252C1",
+            "fontWeight": 700,
+            "align": "center"
+          }
+        },
+        {
+          "id": "weights_score",
+          "type": "block",
+          "x": 28,
+          "y": 82,
+          "w": 182,
+          "h": 60,
+          "text": "QKᵀ / √d",
+          "style": {
+            "fill": "#FFFFFF",
+            "stroke": "#6252C1",
+            "strokeWidth": 1.8,
+            "radius": 9,
+            "fontSize": 22,
+            "fontWeight": 700,
+            "color": "#6252C1"
+          }
+        },
+        {
+          "id": "weights_softmax",
+          "type": "block",
+          "x": 28,
+          "y": 186,
+          "w": 182,
+          "h": 60,
+          "text": "Row softmax",
+          "style": {
+            "fill": "#6252C1",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 9,
+            "fontSize": 20,
+            "fontWeight": 700,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "id": "weights_normalize",
+          "type": "arrow",
+          "from": "weights_score",
+          "to": "weights_softmax",
+          "fromAnchor": "bottom",
+          "toAnchor": "top",
+          "styleRef": "flow"
+        },
+        {
+          "id": "weights_grid",
+          "type": "group",
+          "x": 272,
+          "y": 78,
+          "w": 175,
+          "h": 175,
+          "name": "A",
+          "children": [
+            {
+              "id": "weights_grid_cell00",
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#7264C7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell01",
+              "type": "rect",
+              "x": 35,
+              "y": 0,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#CCC6EB",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell02",
+              "type": "rect",
+              "x": 70,
+              "y": 0,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#DAD6F0",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell03",
+              "type": "rect",
+              "x": 105,
+              "y": 0,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#DFDCF2",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell04",
+              "type": "rect",
+              "x": 140,
+              "y": 0,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#EBE9F7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell10",
+              "type": "rect",
+              "x": 0,
+              "y": 35,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#E4E1F4",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell11",
+              "type": "rect",
+              "x": 35,
+              "y": 35,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#C9C4EA",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell12",
+              "type": "rect",
+              "x": 70,
+              "y": 35,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#7A6CCA",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell13",
+              "type": "rect",
+              "x": 105,
+              "y": 35,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#D1CCED",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell14",
+              "type": "rect",
+              "x": 140,
+              "y": 35,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#EBE9F7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell20",
+              "type": "rect",
+              "x": 0,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#C4BEE8",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell21",
+              "type": "rect",
+              "x": 35,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#D8D4F0",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell22",
+              "type": "rect",
+              "x": 70,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#EBE9F7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell23",
+              "type": "rect",
+              "x": 105,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#8377CE",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell24",
+              "type": "rect",
+              "x": 140,
+              "y": 70,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#D8D4F0",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell30",
+              "type": "rect",
+              "x": 0,
+              "y": 105,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#E4E1F4",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell31",
+              "type": "rect",
+              "x": 35,
+              "y": 105,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#E1DEF3",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell32",
+              "type": "rect",
+              "x": 70,
+              "y": 105,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#6555C2",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell33",
+              "type": "rect",
+              "x": 105,
+              "y": 105,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#E4E1F4",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell34",
+              "type": "rect",
+              "x": 140,
+              "y": 105,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#DDD9F1",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell40",
+              "type": "rect",
+              "x": 0,
+              "y": 140,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#E1DEF3",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell41",
+              "type": "rect",
+              "x": 35,
+              "y": 140,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#DAD6F0",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell42",
+              "type": "rect",
+              "x": 70,
+              "y": 140,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#E6E4F5",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell43",
+              "type": "rect",
+              "x": 105,
+              "y": 140,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#B6AEE2",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "weights_grid_cell44",
+              "type": "rect",
+              "x": 140,
+              "y": 140,
+              "w": 32,
+              "h": 32,
+              "style": {
+                "fill": "#8A7FD1",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "weights_label",
+          "type": "text",
+          "x": 259,
+          "y": 260,
+          "w": 198,
+          "h": 38,
+          "text": "A  (5 × 5)",
+          "style": {
+            "fontSize": 18,
+            "color": "#6252C1",
+            "fontWeight": 700,
+            "align": "center"
+          }
+        },
+        {
+          "id": "weights_a",
+          "type": "arrow",
+          "from": "weights_softmax",
+          "to": "weights_grid",
+          "fromAnchor": "right",
+          "toAnchor": "left",
+          "points": [
+            [
+              241,
+              216
+            ],
+            [
+              241,
+              165.5
+            ]
+          ],
+          "styleRef": "flow"
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "type": "block",
+      "x": 332,
+      "y": 460,
+      "w": 480,
+      "h": 78,
+      "text": "Value vectors   V  (5 × 6)",
+      "style": {
+        "fill": "#EAF9F5",
+        "stroke": "#8BD0C4",
+        "strokeWidth": 1.6,
+        "radius": 14,
+        "fontSize": 21,
+        "fontWeight": 700,
+        "color": "#137D72"
+      }
+    },
+    {
+      "id": "context",
+      "type": "group",
+      "x": 868,
+      "y": 108,
+      "w": 264,
+      "h": 430,
+      "name": "Contextual representations",
+      "children": [
+        {
+          "id": "context_frame",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 264,
+          "h": 430,
+          "style": {
+            "fill": "#EAF9F5",
+            "stroke": "#8BD0C4",
+            "strokeWidth": 1.6,
+            "radius": 14
+          }
+        },
+        {
+          "id": "context_title",
+          "type": "text",
+          "x": 8,
+          "y": 12,
+          "w": 248,
+          "h": 40,
+          "text": "Context vectors",
+          "style": {
+            "fontSize": 22,
+            "color": "#137D72",
+            "fontWeight": 700,
+            "align": "center"
+          }
+        },
+        {
+          "id": "context_grid",
+          "type": "group",
+          "x": 33,
+          "y": 67,
+          "w": 198,
+          "h": 165,
+          "name": "Y",
+          "children": [
+            {
+              "id": "context_grid_cell00",
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#65AAA3",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell01",
+              "type": "rect",
+              "x": 33,
+              "y": 0,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#75B3AD",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell02",
+              "type": "rect",
+              "x": 66,
+              "y": 0,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#AAD0CC",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell03",
+              "type": "rect",
+              "x": 99,
+              "y": 0,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#7CB7B1",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell04",
+              "type": "rect",
+              "x": 132,
+              "y": 0,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#A6CECA",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell05",
+              "type": "rect",
+              "x": 165,
+              "y": 0,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#BCDAD7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell10",
+              "type": "rect",
+              "x": 0,
+              "y": 33,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#ACD1CE",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell11",
+              "type": "rect",
+              "x": 33,
+              "y": 33,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#ACD1CE",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell12",
+              "type": "rect",
+              "x": 66,
+              "y": 33,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#5CA59D",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell13",
+              "type": "rect",
+              "x": 99,
+              "y": 33,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#60A7A0",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell14",
+              "type": "rect",
+              "x": 132,
+              "y": 33,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#A2CCC7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell15",
+              "type": "rect",
+              "x": 165,
+              "y": 33,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#A8CFCB",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell20",
+              "type": "rect",
+              "x": 0,
+              "y": 66,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#7CB7B1",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell21",
+              "type": "rect",
+              "x": 33,
+              "y": 66,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#5DA69E",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell22",
+              "type": "rect",
+              "x": 66,
+              "y": 66,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#AED3CF",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell23",
+              "type": "rect",
+              "x": 99,
+              "y": 66,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#93C4BF",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell24",
+              "type": "rect",
+              "x": 132,
+              "y": 66,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#7BB6B0",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell25",
+              "type": "rect",
+              "x": 165,
+              "y": 66,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#BEDBD8",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell30",
+              "type": "rect",
+              "x": 0,
+              "y": 99,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#BCDAD7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell31",
+              "type": "rect",
+              "x": 33,
+              "y": 99,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#BCDAD7",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell32",
+              "type": "rect",
+              "x": 66,
+              "y": 99,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#4E9E96",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell33",
+              "type": "rect",
+              "x": 99,
+              "y": 99,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#64AAA2",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell34",
+              "type": "rect",
+              "x": 132,
+              "y": 99,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#99C7C2",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell35",
+              "type": "rect",
+              "x": 165,
+              "y": 99,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#A8CFCB",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell40",
+              "type": "rect",
+              "x": 0,
+              "y": 132,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#9DC9C5",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell41",
+              "type": "rect",
+              "x": 33,
+              "y": 132,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#8EC1BC",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell42",
+              "type": "rect",
+              "x": 66,
+              "y": 132,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#9AC7C3",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell43",
+              "type": "rect",
+              "x": 99,
+              "y": 132,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#9DC9C5",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell44",
+              "type": "rect",
+              "x": 132,
+              "y": 132,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#55A199",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            },
+            {
+              "id": "context_grid_cell45",
+              "type": "rect",
+              "x": 165,
+              "y": 132,
+              "w": 30,
+              "h": 30,
+              "style": {
+                "fill": "#A0CAC6",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "context_product",
+          "type": "block",
+          "x": 52,
+          "y": 286,
+          "w": 160,
+          "h": 60,
+          "text": "A × V",
+          "style": {
+            "fill": "#137D72",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 9,
+            "fontSize": 22,
+            "fontWeight": 700,
+            "color": "#FFFFFF"
+          }
+        },
+        {
+          "id": "context_output",
+          "type": "arrow",
+          "from": "context_product",
+          "to": "context_grid",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "flow"
+        },
+        {
+          "id": "context_label",
+          "type": "text",
+          "x": 177,
+          "y": 241,
+          "w": 76,
+          "h": 40,
+          "text": "Y",
+          "style": {
+            "fontSize": 21,
+            "color": "#137D72",
+            "fontWeight": 700,
+            "align": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "projection_Q_to_weights_score",
+      "type": "arrow",
+      "from": "projection_Q",
+      "to": "weights_score",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "styleRef": "flow"
+    },
+    {
+      "id": "projection_K_to_weights_score",
+      "type": "arrow",
+      "from": "projection_K",
+      "to": "weights_score",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "points": [
+        [
+          305,
+          324
+        ],
+        [
+          305,
+          220
+        ]
+      ],
+      "styleRef": "flow"
+    },
+    {
+      "id": "projection_V_to_values",
+      "type": "arrow",
+      "from": "projection_V",
+      "to": "values",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "styleRef": "flow"
+    },
+    {
+      "id": "weights_grid_to_context_product",
+      "type": "arrow",
+      "from": "weights_grid",
+      "to": "context_product",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "points": [
+        [
+          840,
+          273.5
+        ],
+        [
+          840,
+          424
+        ]
+      ],
+      "styleRef": "flow"
+    },
+    {
+      "id": "values_to_context_product",
+      "type": "arrow",
+      "from": "values",
+      "to": "context_product",
+      "fromAnchor": "right",
+      "toAnchor": "bottom",
+      "points": [
+        [
+          1000,
+          499
+        ]
+      ],
+      "styleRef": "flow"
+    },
+    {
+      "id": "key",
+      "type": "group",
+      "x": 28,
+      "y": 564,
+      "w": 1104,
+      "h": 46,
+      "name": "Color guide",
+      "children": [
+        {
+          "id": "key_low",
+          "type": "text",
+          "x": 0,
+          "y": 0,
+          "w": 61,
+          "h": 46,
+          "text": "Low",
+          "style": {
+            "fontSize": 18,
+            "color": "#52617B",
+            "fontWeight": 400,
+            "align": "left"
+          }
+        },
+        {
+          "id": "key_level0",
+          "type": "rect",
+          "x": 52,
+          "y": 12,
+          "w": 33,
+          "h": 22,
+          "style": {
+            "fill": "#EEECF8",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 2
+          }
+        },
+        {
+          "id": "key_level1",
+          "type": "rect",
+          "x": 86,
+          "y": 12,
+          "w": 33,
+          "h": 22,
+          "style": {
+            "fill": "#D1CDED",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 2
+          }
+        },
+        {
+          "id": "key_level2",
+          "type": "rect",
+          "x": 120,
+          "y": 12,
+          "w": 33,
+          "h": 22,
+          "style": {
+            "fill": "#B5AEE2",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 2
+          }
+        },
+        {
+          "id": "key_level3",
+          "type": "rect",
+          "x": 154,
+          "y": 12,
+          "w": 33,
+          "h": 22,
+          "style": {
+            "fill": "#998FD7",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 2
+          }
+        },
+        {
+          "id": "key_level4",
+          "type": "rect",
+          "x": 188,
+          "y": 12,
+          "w": 33,
+          "h": 22,
+          "style": {
+            "fill": "#7D6FCC",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 2
+          }
+        },
+        {
+          "id": "key_level5",
+          "type": "rect",
+          "x": 222,
+          "y": 12,
+          "w": 33,
+          "h": 22,
+          "style": {
+            "fill": "#6555C2",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 2
+          }
+        },
+        {
+          "id": "key_high",
+          "type": "text",
+          "x": 268,
+          "y": 0,
+          "w": 60,
+          "h": 46,
+          "text": "High",
+          "style": {
+            "fontSize": 18,
+            "color": "#52617B",
+            "fontWeight": 400,
+            "align": "left"
+          }
+        },
+        {
+          "id": "key_note",
+          "type": "text",
+          "x": 518,
+          "y": 0,
+          "w": 586,
+          "h": 46,
+          "text": "Illustrative weights and output vectors",
+          "style": {
+            "fontSize": 18,
+            "color": "#52617B",
+            "fontWeight": 400,
+            "align": "right"
+          }
+        }
+      ]
+    }
+  ]
+}

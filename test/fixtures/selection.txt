@@ -1,0 +1,42 @@
+教学回归用例。将选中模块的文字改为 Text tokens。
+请仅修改下列 SFig 选区中给出的 id。坐标是相对直接父组的像素值，bounds 为只读世界坐标，style 为合并后的样式。只返回改动字段，style 按键合并。
+只输出 JSON，结构示例 {"version":"1.0","changes":[{"id":"目标ID","set":{"text":"新文字"}}]}。允许字段 name、text、style、x、y、w、h、rotation、points、fromAnchor、toAnchor、d。禁止改变类型、层级、连接对象、数据和未列出的图元。
+{
+  "version": "1.0",
+  "canvas": {
+    "width": 1600,
+    "height": 740,
+    "background": "#ffffff"
+  },
+  "elements": [
+    {
+      "id": "text_tokenizer",
+      "type": "block",
+      "x": 252,
+      "y": 235,
+      "w": 184,
+      "h": 70,
+      "text": "Tokenizer",
+      "parent": "encoder",
+      "bounds": {
+        "x": 284,
+        "y": 322,
+        "w": 184,
+        "h": 70
+      },
+      "style": {
+        "fill": "#e8e1ff",
+        "stroke": "#6147b2",
+        "strokeWidth": 2.5,
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 21,
+        "fontWeight": 700,
+        "color": "#162e48",
+        "align": "center",
+        "radius": 10,
+        "opacity": 1,
+        "shadow": false
+      }
+    }
+  ]
+}

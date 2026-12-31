@@ -1,0 +1,4 @@
+interface:
+  display_name: "CCF-Figure"
+  short_description: "绘制和局部编辑带有分组、文字和绑定连线的 SFig 科研论文插图"
+  default_prompt: "使用 $ccf-figure 依据我给出的方法说明生成可编辑的 .sfig 框架图。"

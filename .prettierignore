@@ -1,0 +1,7 @@
+index.html
+src/export-font.js
+*.sfig
+node_modules
+reports
+trials
+/CCF-Figure.app/

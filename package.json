@@ -1,0 +1,36 @@
+{
+  "name": "ccf-figure",
+  "version": "0.7.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.js",
+    "desktop": "npm run build && bash desktop/build.sh",
+    "test": "node --test test/*.test.js",
+    "e2e": "node test/browser.js",
+    "check": "npm test && npm run trials && npm run build && node tools/notices.js --check && npm run e2e && npm run exports",
+    "schema": "node bin/schema.js",
+    "format": "prettier --write src test tools/*.js bin",
+    "trials": "node tools/verify-trials.js",
+    "exports": "python3 tools/check-exports.py",
+    "studio": "node test/studio-browser.js",
+    "gallery": "node test/gallery-browser.js",
+    "resources": "node test/resource-workbench.js",
+    "paper": "node test/paper-workbench.js",
+    "privacy": "python3 test/distribution.py",
+    "release": "python3 tools/checkpoint.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7",
+    "playwright": "1.60.0",
+    "prettier": "3.8.2"
+  },
+  "dependencies": {
+    "ajv": "8.21.0",
+    "jspdf": "4.2.1",
+    "lucide": "1.98.0",
+    "mathjax-full": "3.2.2",
+    "svg2pdf.js": "2.10.0",
+    "fflate": "0.8.4"
+  }
+}

@@ -1,0 +1,1186 @@
+{
+  "version": "1.0",
+  "theme": {
+    "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif",
+    "fontWeight": 300,
+    "fontSize": 25.5,
+    "color": "#000000",
+    "stroke": "#000000",
+    "strokeWidth": 4.25,
+    "radius": 6
+  },
+  "styles": {
+    "title": {
+      "fontFamily": "Times New Roman, Times, serif",
+      "fontSize": 34.5,
+      "fontWeight": 400
+    },
+    "variable": {
+      "fontSize": 30
+    },
+    "matrix": {
+      "fill": "#c4bedc"
+    },
+    "normalize": {
+      "fill": "#d1e6d1"
+    },
+    "mask": {
+      "fill": "#f2cdde"
+    },
+    "scale": {
+      "fill": "#fcf9c6"
+    },
+    "linear": {
+      "fill": "#e9eeeb",
+      "radius": 8
+    },
+    "attention": {
+      "fill": "#c4bedc",
+      "radius": 8
+    },
+    "link": {
+      "stroke": "#000000",
+      "strokeWidth": 3.65
+    },
+    "port": {
+      "stroke": "none",
+      "strokeWidth": 0,
+      "fill": "none"
+    }
+  },
+  "meta": {
+    "source": "Vaswani et al. · Attention Is All You Need · NeurIPS 2017 · Figure 2 · 可编辑重绘",
+    "description": "Scaled Dot-Product Attention and Multi-Head Attention. Labels and links are editable.",
+    "paper": "https://arxiv.org/abs/1706.03762"
+  },
+  "name": "Transformer · Attention",
+  "canvas": {
+    "width": 1238,
+    "height": 668,
+    "background": "#ffffff"
+  },
+  "elements": [
+    {
+      "id": "sdpa",
+      "type": "group",
+      "name": "Scaled Dot-Product Attention",
+      "x": 0,
+      "y": 0,
+      "w": 588,
+      "h": 598,
+      "children": [
+        {
+          "id": "sdpa_title",
+          "type": "text",
+          "text": "Scaled Dot-Product Attention",
+          "x": 29,
+          "y": 37,
+          "w": 534,
+          "h": 48,
+          "styleRef": "title"
+        },
+        {
+          "id": "sdpa_Q",
+          "type": "text",
+          "text": "Q",
+          "x": 206,
+          "y": 529,
+          "w": 36,
+          "h": 36,
+          "styleRef": "variable"
+        },
+        {
+          "id": "sdpa_K",
+          "type": "text",
+          "text": "K",
+          "x": 288.5,
+          "y": 529,
+          "w": 36,
+          "h": 36,
+          "styleRef": "variable"
+        },
+        {
+          "id": "sdpa_V",
+          "type": "text",
+          "text": "V",
+          "x": 366.5,
+          "y": 530,
+          "w": 36,
+          "h": 35,
+          "styleRef": "variable"
+        },
+        {
+          "id": "scores",
+          "type": "group",
+          "name": "MatMul",
+          "x": 195.5,
+          "y": 450,
+          "w": 145,
+          "h": 42,
+          "children": [
+            {
+              "id": "scores_label",
+              "type": "block",
+              "text": "MatMul",
+              "x": 0,
+              "y": 0,
+              "w": 145,
+              "h": 42,
+              "styleRef": "matrix"
+            },
+            {
+              "id": "scores_Q",
+              "type": "rect",
+              "name": "Anchor · scores_Q",
+              "x": 28,
+              "y": 43.5,
+              "w": 1,
+              "h": 1,
+              "styleRef": "port",
+              "meta": {
+                "background": true
+              }
+            },
+            {
+              "id": "scores_K",
+              "type": "rect",
+              "name": "Anchor · scores_K",
+              "x": 110.5,
+              "y": 43.5,
+              "w": 1,
+              "h": 1,
+              "styleRef": "port",
+              "meta": {
+                "background": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "type": "block",
+          "text": "Scale",
+          "x": 216,
+          "y": 376,
+          "w": 103.5,
+          "h": 42.5,
+          "styleRef": "scale"
+        },
+        {
+          "id": "mask",
+          "type": "block",
+          "text": "Mask (opt.)",
+          "x": 188,
+          "y": 305,
+          "w": 160,
+          "h": 42.5,
+          "styleRef": "mask"
+        },
+        {
+          "id": "softmax",
+          "type": "block",
+          "text": "SoftMax",
+          "x": 195.5,
+          "y": 234,
+          "w": 145,
+          "h": 42,
+          "styleRef": "normalize"
+        },
+        {
+          "id": "weighted",
+          "type": "group",
+          "name": "MatMul",
+          "x": 250.5,
+          "y": 161.5,
+          "w": 155.5,
+          "h": 42,
+          "children": [
+            {
+              "id": "weighted_label",
+              "type": "block",
+              "text": "MatMul",
+              "x": 0,
+              "y": 0,
+              "w": 155.5,
+              "h": 42,
+              "styleRef": "matrix"
+            },
+            {
+              "id": "weighted_weights",
+              "type": "rect",
+              "name": "Anchor · weighted_weights",
+              "x": 17,
+              "y": 43.5,
+              "w": 1,
+              "h": 1,
+              "styleRef": "port",
+              "meta": {
+                "background": true
+              }
+            },
+            {
+              "id": "weighted_V",
+              "type": "rect",
+              "name": "Anchor · weighted_V",
+              "x": 133.5,
+              "y": 43.5,
+              "w": 1,
+              "h": 1,
+              "styleRef": "port",
+              "meta": {
+                "background": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "sdpa_output",
+          "type": "rect",
+          "name": "Anchor · sdpa_output",
+          "x": 327.75,
+          "y": 125.5,
+          "w": 1,
+          "h": 1,
+          "styleRef": "port",
+          "meta": {
+            "background": true
+          }
+        },
+        {
+          "id": "sdpa_Q__scores_Q",
+          "type": "arrow",
+          "from": "sdpa_Q",
+          "to": "scores_Q",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "sdpa_K__scores_K",
+          "type": "arrow",
+          "from": "sdpa_K",
+          "to": "scores_K",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "scores__scale",
+          "type": "arrow",
+          "from": "scores",
+          "to": "scale",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link"
+        },
+        {
+          "id": "scale__mask",
+          "type": "arrow",
+          "from": "scale",
+          "to": "mask",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link"
+        },
+        {
+          "id": "mask__softmax",
+          "type": "arrow",
+          "from": "mask",
+          "to": "softmax",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link"
+        },
+        {
+          "id": "softmax__weighted_weights",
+          "type": "arrow",
+          "from": "softmax",
+          "to": "weighted_weights",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "sdpa_V__weighted_V",
+          "type": "arrow",
+          "from": "sdpa_V",
+          "to": "weighted_V",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "weighted__sdpa_output",
+          "type": "arrow",
+          "from": "weighted",
+          "to": "sdpa_output",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        }
+      ]
+    },
+    {
+      "id": "mha",
+      "type": "group",
+      "name": "Multi-Head Attention",
+      "x": 730,
+      "y": 0,
+      "w": 496,
+      "h": 650,
+      "children": [
+        {
+          "id": "mha_title",
+          "type": "text",
+          "text": "Multi-Head Attention",
+          "x": 40,
+          "y": 37,
+          "w": 438,
+          "h": 48,
+          "styleRef": "title"
+        },
+        {
+          "id": "mha_V",
+          "type": "text",
+          "text": "V",
+          "x": 88,
+          "y": 590,
+          "w": 36,
+          "h": 44,
+          "styleRef": "variable"
+        },
+        {
+          "id": "mha_K",
+          "type": "text",
+          "text": "K",
+          "x": 209,
+          "y": 590,
+          "w": 36,
+          "h": 44,
+          "styleRef": "variable"
+        },
+        {
+          "id": "mha_Q",
+          "type": "text",
+          "text": "Q",
+          "x": 330.5,
+          "y": 590,
+          "w": 36,
+          "h": 44,
+          "styleRef": "variable"
+        },
+        {
+          "id": "mha_output",
+          "type": "rect",
+          "name": "Anchor · mha_output",
+          "x": 227,
+          "y": 86.5,
+          "w": 1,
+          "h": 1,
+          "styleRef": "port",
+          "meta": {
+            "background": true
+          }
+        },
+        {
+          "id": "concat",
+          "type": "group",
+          "name": "Concat",
+          "x": 169,
+          "y": 207,
+          "w": 117,
+          "h": 46.5,
+          "children": [
+            {
+              "id": "concat_label",
+              "type": "block",
+              "text": "Concat",
+              "x": 0,
+              "y": 0,
+              "w": 117,
+              "h": 46.5,
+              "styleRef": "scale",
+              "style": {
+                "radius": 8
+              }
+            },
+            {
+              "id": "concat_out0",
+              "type": "rect",
+              "name": "Anchor · concat_out0",
+              "x": 58,
+              "y": 48,
+              "w": 1,
+              "h": 1,
+              "styleRef": "port",
+              "meta": {
+                "background": true
+              }
+            },
+            {
+              "id": "concat_out1",
+              "type": "rect",
+              "name": "Anchor · concat_out1",
+              "x": 72.5,
+              "y": 48,
+              "w": 1,
+              "h": 1,
+              "styleRef": "port",
+              "meta": {
+                "background": true
+              }
+            },
+            {
+              "id": "concat_out2",
+              "type": "rect",
+              "name": "Anchor · concat_out2",
+              "x": 87,
+              "y": 48,
+              "w": 1,
+              "h": 1,
+              "styleRef": "port",
+              "meta": {
+                "background": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "output_linear",
+          "type": "block",
+          "text": "Linear",
+          "x": 180.5,
+          "y": 120.5,
+          "w": 94.5,
+          "h": 47,
+          "styleRef": "linear"
+        },
+        {
+          "id": "concat__output_linear",
+          "type": "arrow",
+          "from": "concat",
+          "to": "output_linear",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link"
+        },
+        {
+          "id": "output_linear__mha_output",
+          "type": "arrow",
+          "from": "output_linear",
+          "to": "mha_output",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "mha_V__head2_V",
+          "type": "arrow",
+          "from": "mha_V",
+          "to": "head2_V",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#ababab",
+            "strokeWidth": 3.65
+          },
+          "head": false,
+          "points": [
+            [
+              106,
+              525
+            ]
+          ]
+        },
+        {
+          "id": "head2_V__head2_attn_V",
+          "type": "arrow",
+          "from": "head2_V",
+          "to": "head2_attn_V",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#ababab",
+            "strokeWidth": 3.65
+          },
+          "head": false
+        },
+        {
+          "id": "mha_K__head2_K",
+          "type": "arrow",
+          "from": "mha_K",
+          "to": "head2_K",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#ababab",
+            "strokeWidth": 3.65
+          },
+          "head": false,
+          "points": [
+            [
+              227,
+              525
+            ]
+          ]
+        },
+        {
+          "id": "head2_K__head2_attn_K",
+          "type": "arrow",
+          "from": "head2_K",
+          "to": "head2_attn_K",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#ababab",
+            "strokeWidth": 3.65
+          },
+          "head": false
+        },
+        {
+          "id": "mha_Q__head2_Q",
+          "type": "arrow",
+          "from": "mha_Q",
+          "to": "head2_Q",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#ababab",
+            "strokeWidth": 3.65
+          },
+          "head": false,
+          "points": [
+            [
+              348.5,
+              525
+            ]
+          ]
+        },
+        {
+          "id": "head2_Q__head2_attn_Q",
+          "type": "arrow",
+          "from": "head2_Q",
+          "to": "head2_attn_Q",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#ababab",
+            "strokeWidth": 3.65
+          },
+          "head": false
+        },
+        {
+          "id": "head2_attn_upper__concat_out2",
+          "type": "arrow",
+          "from": "head2_attn_upper",
+          "to": "concat_out2",
+          "fromAnchor": "center",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#ababab",
+            "strokeWidth": 3.65
+          }
+        },
+        {
+          "id": "head2",
+          "type": "group",
+          "name": "Attention head 3",
+          "x": 86.25,
+          "y": 283.25,
+          "w": 342.5,
+          "h": 181,
+          "children": [
+            {
+              "id": "head2_V",
+              "type": "rect",
+              "x": 1.5,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear",
+              "style": {
+                "stroke": "#ababab",
+                "fill": "#f8faf9"
+              }
+            },
+            {
+              "id": "head2_K",
+              "type": "rect",
+              "x": 122.5,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear",
+              "style": {
+                "stroke": "#ababab",
+                "fill": "#f8faf9"
+              }
+            },
+            {
+              "id": "head2_Q",
+              "type": "rect",
+              "x": 244,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear",
+              "style": {
+                "stroke": "#ababab",
+                "fill": "#f8faf9"
+              }
+            },
+            {
+              "id": "head2_attn",
+              "type": "group",
+              "name": "Scaled Dot-Product\nAttention",
+              "x": 0,
+              "y": 0,
+              "w": 342.5,
+              "h": 77,
+              "children": [
+                {
+                  "id": "head2_attn_label",
+                  "type": "rect",
+                  "x": 0,
+                  "y": 0,
+                  "w": 342.5,
+                  "h": 77,
+                  "styleRef": "attention",
+                  "style": {
+                    "stroke": "#ababab",
+                    "fill": "#eceaf4"
+                  }
+                },
+                {
+                  "id": "head2_attn_V",
+                  "type": "rect",
+                  "name": "Anchor · head2_attn_V",
+                  "x": 48.25,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head2_attn_K",
+                  "type": "rect",
+                  "name": "Anchor · head2_attn_K",
+                  "x": 169.25,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head2_attn_Q",
+                  "type": "rect",
+                  "name": "Anchor · head2_attn_Q",
+                  "x": 290.75,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head2_attn_upper",
+                  "type": "rect",
+                  "name": "Anchor · head2_attn_upper",
+                  "x": 169.75,
+                  "y": -0.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                }
+              ]
+            }
+          ],
+          "style": {
+            "opacity": 0.92
+          }
+        },
+        {
+          "id": "mha_V__head1_V",
+          "type": "arrow",
+          "from": "mha_V",
+          "to": "head1_V",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#777777",
+            "strokeWidth": 3.65
+          },
+          "head": false,
+          "points": [
+            [
+              106,
+              525
+            ]
+          ]
+        },
+        {
+          "id": "head1_V__head1_attn_V",
+          "type": "arrow",
+          "from": "head1_V",
+          "to": "head1_attn_V",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#777777",
+            "strokeWidth": 3.65
+          },
+          "head": false
+        },
+        {
+          "id": "mha_K__head1_K",
+          "type": "arrow",
+          "from": "mha_K",
+          "to": "head1_K",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#777777",
+            "strokeWidth": 3.65
+          },
+          "head": false,
+          "points": [
+            [
+              227,
+              525
+            ]
+          ]
+        },
+        {
+          "id": "head1_K__head1_attn_K",
+          "type": "arrow",
+          "from": "head1_K",
+          "to": "head1_attn_K",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#777777",
+            "strokeWidth": 3.65
+          },
+          "head": false
+        },
+        {
+          "id": "mha_Q__head1_Q",
+          "type": "arrow",
+          "from": "mha_Q",
+          "to": "head1_Q",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#777777",
+            "strokeWidth": 3.65
+          },
+          "head": false,
+          "points": [
+            [
+              348.5,
+              525
+            ]
+          ]
+        },
+        {
+          "id": "head1_Q__head1_attn_Q",
+          "type": "arrow",
+          "from": "head1_Q",
+          "to": "head1_attn_Q",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#777777",
+            "strokeWidth": 3.65
+          },
+          "head": false
+        },
+        {
+          "id": "head1_attn_upper__concat_out1",
+          "type": "arrow",
+          "from": "head1_attn_upper",
+          "to": "concat_out1",
+          "fromAnchor": "center",
+          "toAnchor": "center",
+          "styleRef": "link",
+          "style": {
+            "stroke": "#777777",
+            "strokeWidth": 3.65
+          }
+        },
+        {
+          "id": "head1",
+          "type": "group",
+          "name": "Attention head 2",
+          "x": 71.75,
+          "y": 297.75,
+          "w": 342.5,
+          "h": 181,
+          "children": [
+            {
+              "id": "head1_V",
+              "type": "rect",
+              "x": 1.5,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear",
+              "style": {
+                "stroke": "#777777",
+                "fill": "#f8faf9"
+              }
+            },
+            {
+              "id": "head1_K",
+              "type": "rect",
+              "x": 122.5,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear",
+              "style": {
+                "stroke": "#777777",
+                "fill": "#f8faf9"
+              }
+            },
+            {
+              "id": "head1_Q",
+              "type": "rect",
+              "x": 244,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear",
+              "style": {
+                "stroke": "#777777",
+                "fill": "#f8faf9"
+              }
+            },
+            {
+              "id": "head1_attn",
+              "type": "group",
+              "name": "Scaled Dot-Product\nAttention",
+              "x": 0,
+              "y": 0,
+              "w": 342.5,
+              "h": 77,
+              "children": [
+                {
+                  "id": "head1_attn_label",
+                  "type": "rect",
+                  "x": 0,
+                  "y": 0,
+                  "w": 342.5,
+                  "h": 77,
+                  "styleRef": "attention",
+                  "style": {
+                    "stroke": "#777777",
+                    "fill": "#eceaf4"
+                  }
+                },
+                {
+                  "id": "head1_attn_V",
+                  "type": "rect",
+                  "name": "Anchor · head1_attn_V",
+                  "x": 48.25,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head1_attn_K",
+                  "type": "rect",
+                  "name": "Anchor · head1_attn_K",
+                  "x": 169.25,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head1_attn_Q",
+                  "type": "rect",
+                  "name": "Anchor · head1_attn_Q",
+                  "x": 290.75,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head1_attn_upper",
+                  "type": "rect",
+                  "name": "Anchor · head1_attn_upper",
+                  "x": 169.75,
+                  "y": -0.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                }
+              ]
+            }
+          ],
+          "style": {
+            "opacity": 0.78
+          }
+        },
+        {
+          "id": "mha_V__head0_V",
+          "type": "arrow",
+          "from": "mha_V",
+          "to": "head0_V",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link"
+        },
+        {
+          "id": "head0_V__head0_attn_V",
+          "type": "arrow",
+          "from": "head0_V",
+          "to": "head0_attn_V",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "mha_K__head0_K",
+          "type": "arrow",
+          "from": "mha_K",
+          "to": "head0_K",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link"
+        },
+        {
+          "id": "head0_K__head0_attn_K",
+          "type": "arrow",
+          "from": "head0_K",
+          "to": "head0_attn_K",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "mha_Q__head0_Q",
+          "type": "arrow",
+          "from": "mha_Q",
+          "to": "head0_Q",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "link"
+        },
+        {
+          "id": "head0_Q__head0_attn_Q",
+          "type": "arrow",
+          "from": "head0_Q",
+          "to": "head0_attn_Q",
+          "fromAnchor": "top",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "head0_attn_upper__concat_out0",
+          "type": "arrow",
+          "from": "head0_attn_upper",
+          "to": "concat_out0",
+          "fromAnchor": "center",
+          "toAnchor": "center",
+          "styleRef": "link"
+        },
+        {
+          "id": "head0",
+          "type": "group",
+          "name": "Attention head 1",
+          "x": 57.25,
+          "y": 312.25,
+          "w": 342.5,
+          "h": 181,
+          "children": [
+            {
+              "id": "head0_V",
+              "type": "block",
+              "text": "Linear",
+              "x": 1.5,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear"
+            },
+            {
+              "id": "head0_K",
+              "type": "block",
+              "text": "Linear",
+              "x": 122.5,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear"
+            },
+            {
+              "id": "head0_Q",
+              "type": "block",
+              "text": "Linear",
+              "x": 244,
+              "y": 134,
+              "w": 94.5,
+              "h": 47,
+              "styleRef": "linear"
+            },
+            {
+              "id": "head0_attn",
+              "type": "group",
+              "name": "Scaled Dot-Product\nAttention",
+              "x": 0,
+              "y": 0,
+              "w": 342.5,
+              "h": 77,
+              "children": [
+                {
+                  "id": "head0_attn_label",
+                  "type": "block",
+                  "text": "Scaled Dot-Product\nAttention",
+                  "x": 0,
+                  "y": 0,
+                  "w": 342.5,
+                  "h": 77,
+                  "styleRef": "attention"
+                },
+                {
+                  "id": "head0_attn_V",
+                  "type": "rect",
+                  "name": "Anchor · head0_attn_V",
+                  "x": 48.25,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head0_attn_K",
+                  "type": "rect",
+                  "name": "Anchor · head0_attn_K",
+                  "x": 169.25,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head0_attn_Q",
+                  "type": "rect",
+                  "name": "Anchor · head0_attn_Q",
+                  "x": 290.75,
+                  "y": 78.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                },
+                {
+                  "id": "head0_attn_upper",
+                  "type": "rect",
+                  "name": "Anchor · head0_attn_upper",
+                  "x": 169.75,
+                  "y": -0.5,
+                  "w": 1,
+                  "h": 1,
+                  "styleRef": "port",
+                  "meta": {
+                    "background": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "head_count_brace",
+          "type": "path",
+          "x": 386,
+          "y": 319,
+          "w": 51,
+          "h": 55,
+          "d": "M 1 48 Q 9 56 17 49 L 47 13 Q 53 6 45 1",
+          "style": {
+            "strokeWidth": 4
+          }
+        },
+        {
+          "id": "head_count_guide",
+          "type": "polyline",
+          "points": [
+            [
+              417,
+              350.5
+            ],
+            [
+              444,
+              350.5
+            ]
+          ],
+          "style": {
+            "strokeWidth": 2.25
+          }
+        },
+        {
+          "id": "head_count",
+          "type": "text",
+          "text": "h",
+          "x": 445,
+          "y": 334,
+          "w": 28,
+          "h": 36,
+          "styleRef": "variable",
+          "style": {
+            "fontSize": 25
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1173 @@
+{
+  "model": "GPT-6 (Codex)",
+  "scope": "Independent sessions of the same model",
+  "trials": [
+    {
+      "name": "read1",
+      "inputs": [
+        "trials/guide.md",
+        "trials/read1/request.md",
+        "references/branches.png"
+      ],
+      "first": "trials/read1/first.sfig",
+      "humanEdits": 0,
+      "firstImport": true,
+      "passed": true,
+      "observed": {
+        "canvas": [
+          1080,
+          560
+        ],
+        "groups": [
+          {
+            "title": "Parallel feature extraction",
+            "parent": null,
+            "box": [
+              192,
+              94,
+              558,
+              420
+            ],
+            "frameFill": "#f8faff",
+            "members": [
+              "Global branch",
+              "Local branch"
+            ]
+          },
+          {
+            "title": "Local branch",
+            "parent": "Parallel feature extraction",
+            "box": [
+              226,
+              158,
+              490,
+              150
+            ],
+            "frameFill": "#f3f1ff",
+            "members": [
+              "Conv 1D",
+              "GELU"
+            ]
+          },
+          {
+            "title": "Global branch",
+            "parent": "Parallel feature extraction",
+            "box": [
+              226,
+              336,
+              490,
+              150
+            ],
+            "frameFill": "#eaf9f5",
+            "members": [
+              "LayerNorm",
+              "Self-attention"
+            ]
+          }
+        ],
+        "blocks": {
+          "Input": {
+            "box": [
+              24,
+              300,
+              118,
+              74
+            ],
+            "fill": "#eff5ff",
+            "stroke": "#275fe7",
+            "color": "#3063bd"
+          },
+          "Conv 1D": {
+            "box": [
+              261,
+              218,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#6354e5",
+            "color": "#6350d4"
+          },
+          "GELU": {
+            "box": [
+              501,
+              218,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#6354e5",
+            "color": "#6350d4"
+          },
+          "Self-attention": {
+            "box": [
+              261,
+              396,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#008c7d",
+            "color": "#008577"
+          },
+          "LayerNorm": {
+            "box": [
+              501,
+              396,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#008c7d",
+            "color": "#008577"
+          },
+          "Fuse": {
+            "box": [
+              804,
+              300,
+              106,
+              74
+            ],
+            "fill": "#fff4e5",
+            "stroke": "#ce5700",
+            "color": "#bd5f16"
+          },
+          "Output": {
+            "box": [
+              954,
+              300,
+              102,
+              74
+            ],
+            "fill": "#eff5ff",
+            "stroke": "#275fe7",
+            "color": "#3063bd"
+          }
+        },
+        "headings": {
+          "Dual-branch encoder": [
+            0,
+            24,
+            1080,
+            44
+          ],
+          "Parallel feature extraction": [
+            192,
+            108,
+            558,
+            34
+          ],
+          "Local branch": [
+            226,
+            170,
+            490,
+            32
+          ],
+          "Global branch": [
+            226,
+            348,
+            490,
+            32
+          ]
+        },
+        "links": [
+          {
+            "label": "Input → Conv 1D",
+            "points": [
+              [
+                142,
+                337
+              ],
+              [
+                168,
+                337
+              ],
+              [
+                168,
+                248
+              ],
+              [
+                261,
+                248
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Input → Self-attention",
+            "points": [
+              [
+                142,
+                337
+              ],
+              [
+                168,
+                337
+              ],
+              [
+                168,
+                426
+              ],
+              [
+                261,
+                426
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Conv 1D → GELU",
+            "points": [
+              [
+                441,
+                248
+              ],
+              [
+                501,
+                248
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Self-attention → LayerNorm",
+            "points": [
+              [
+                441,
+                426
+              ],
+              [
+                501,
+                426
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "GELU → Fuse",
+            "points": [
+              [
+                681,
+                248
+              ],
+              [
+                778,
+                248
+              ],
+              [
+                778,
+                337
+              ],
+              [
+                804,
+                337
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "LayerNorm → Fuse",
+            "points": [
+              [
+                681,
+                426
+              ],
+              [
+                778,
+                426
+              ],
+              [
+                778,
+                337
+              ],
+              [
+                804,
+                337
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Fuse → Output",
+            "points": [
+              [
+                910,
+                337
+              ],
+              [
+                954,
+                337
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          }
+        ],
+        "labels": [
+          "Conv 1D",
+          "Dual-branch encoder",
+          "Fuse",
+          "GELU",
+          "Global branch",
+          "Input",
+          "LayerNorm",
+          "Local branch",
+          "Output",
+          "Parallel feature extraction",
+          "Self-attention"
+        ],
+        "hidden": [],
+        "outside": []
+      },
+      "checks": {
+        "roundTrip": true,
+        "svg": true,
+        "canvas": true,
+        "labels": true,
+        "links": true,
+        "grouping": true,
+        "visible": true,
+        "keyBoxes": true,
+        "routedPaths": true
+      },
+      "difference": {
+        "blockDelta": {
+          "Conv 1D": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "GELU": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Self-attention": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "LayerNorm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Input": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Fuse": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Output": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "groupDelta": {
+          "Parallel feature extraction": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Local branch": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Global branch": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "headingDelta": {
+          "Dual-branch encoder": [
+            -24,
+            2,
+            48,
+            -6
+          ],
+          "Parallel feature extraction": [
+            -16,
+            2,
+            32,
+            -4
+          ],
+          "Local branch": [
+            -16,
+            4,
+            32,
+            -8
+          ],
+          "Global branch": [
+            -16,
+            4,
+            32,
+            -8
+          ]
+        },
+        "maxAbsoluteXYWH": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "strokeChanges": [
+          "Conv 1D",
+          "GELU",
+          "Self-attention",
+          "LayerNorm",
+          "Input",
+          "Fuse",
+          "Output"
+        ],
+        "pathsMatched": 7
+      }
+    },
+    {
+      "name": "read2",
+      "inputs": [
+        "trials/guide.md",
+        "trials/read2/request.md",
+        "references/branches.png"
+      ],
+      "first": "trials/read2/first.sfig",
+      "humanEdits": 0,
+      "firstImport": true,
+      "passed": true,
+      "observed": {
+        "canvas": [
+          1080,
+          560
+        ],
+        "groups": [
+          {
+            "title": "Parallel feature extraction",
+            "parent": null,
+            "box": [
+              192,
+              94,
+              558,
+              420
+            ],
+            "frameFill": "#f8fafe",
+            "members": [
+              "Global branch",
+              "Local branch"
+            ]
+          },
+          {
+            "title": "Local branch",
+            "parent": "Parallel feature extraction",
+            "box": [
+              226,
+              158,
+              490,
+              150
+            ],
+            "frameFill": "#f3f1ff",
+            "members": [
+              "Conv 1D",
+              "GELU"
+            ]
+          },
+          {
+            "title": "Global branch",
+            "parent": "Parallel feature extraction",
+            "box": [
+              226,
+              336,
+              490,
+              150
+            ],
+            "frameFill": "#eaf9f5",
+            "members": [
+              "LayerNorm",
+              "Self-attention"
+            ]
+          }
+        ],
+        "blocks": {
+          "Input": {
+            "box": [
+              24,
+              300,
+              118,
+              74
+            ],
+            "fill": "#eff5ff",
+            "stroke": "#2e63e9",
+            "color": "#3264bf"
+          },
+          "Conv 1D": {
+            "box": [
+              261,
+              218,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#6554df",
+            "color": "#6151d1"
+          },
+          "GELU": {
+            "box": [
+              501,
+              218,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#6554df",
+            "color": "#6151d1"
+          },
+          "Self-attention": {
+            "box": [
+              261,
+              396,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#008b7d",
+            "color": "#008579"
+          },
+          "LayerNorm": {
+            "box": [
+              501,
+              396,
+              180,
+              60
+            ],
+            "fill": "#ffffff",
+            "stroke": "#008b7d",
+            "color": "#008579"
+          },
+          "Fuse": {
+            "box": [
+              804,
+              300,
+              106,
+              74
+            ],
+            "fill": "#fff4e5",
+            "stroke": "#dc5900",
+            "color": "#c25d15"
+          },
+          "Output": {
+            "box": [
+              954,
+              300,
+              102,
+              74
+            ],
+            "fill": "#eff5ff",
+            "stroke": "#2e63e9",
+            "color": "#3264bf"
+          }
+        },
+        "headings": {
+          "Dual-branch encoder": [
+            0,
+            24,
+            1080,
+            44
+          ],
+          "Parallel feature extraction": [
+            192,
+            106,
+            558,
+            38
+          ],
+          "Local branch": [
+            226,
+            168,
+            490,
+            36
+          ],
+          "Global branch": [
+            226,
+            346,
+            490,
+            36
+          ]
+        },
+        "links": [
+          {
+            "label": "Input → Conv 1D",
+            "points": [
+              [
+                142,
+                337
+              ],
+              [
+                168,
+                337
+              ],
+              [
+                168,
+                248
+              ],
+              [
+                261,
+                248
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Input → Self-attention",
+            "points": [
+              [
+                142,
+                337
+              ],
+              [
+                168,
+                337
+              ],
+              [
+                168,
+                426
+              ],
+              [
+                261,
+                426
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Conv 1D → GELU",
+            "points": [
+              [
+                441,
+                248
+              ],
+              [
+                501,
+                248
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Self-attention → LayerNorm",
+            "points": [
+              [
+                441,
+                426
+              ],
+              [
+                501,
+                426
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "GELU → Fuse",
+            "points": [
+              [
+                681,
+                248
+              ],
+              [
+                778,
+                248
+              ],
+              [
+                778,
+                337
+              ],
+              [
+                804,
+                337
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "LayerNorm → Fuse",
+            "points": [
+              [
+                681,
+                426
+              ],
+              [
+                778,
+                426
+              ],
+              [
+                778,
+                337
+              ],
+              [
+                804,
+                337
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Fuse → Output",
+            "points": [
+              [
+                910,
+                337
+              ],
+              [
+                954,
+                337
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          }
+        ],
+        "labels": [
+          "Conv 1D",
+          "Dual-branch encoder",
+          "Fuse",
+          "GELU",
+          "Global branch",
+          "Input",
+          "LayerNorm",
+          "Local branch",
+          "Output",
+          "Parallel feature extraction",
+          "Self-attention"
+        ],
+        "hidden": [],
+        "outside": []
+      },
+      "checks": {
+        "roundTrip": true,
+        "svg": true,
+        "canvas": true,
+        "labels": true,
+        "links": true,
+        "grouping": true,
+        "visible": true,
+        "keyBoxes": true,
+        "routedPaths": true
+      },
+      "difference": {
+        "blockDelta": {
+          "Conv 1D": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "GELU": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Self-attention": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "LayerNorm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Input": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Fuse": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Output": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "groupDelta": {
+          "Parallel feature extraction": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Local branch": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "Global branch": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "headingDelta": {
+          "Dual-branch encoder": [
+            -24,
+            2,
+            48,
+            -6
+          ],
+          "Parallel feature extraction": [
+            -16,
+            0,
+            32,
+            0
+          ],
+          "Local branch": [
+            -16,
+            2,
+            32,
+            -4
+          ],
+          "Global branch": [
+            -16,
+            2,
+            32,
+            -4
+          ]
+        },
+        "maxAbsoluteXYWH": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "strokeChanges": [
+          "Conv 1D",
+          "GELU",
+          "Self-attention",
+          "LayerNorm",
+          "Input",
+          "Fuse",
+          "Output"
+        ],
+        "pathsMatched": 7
+      }
+    },
+    {
+      "name": "text",
+      "inputs": [
+        "trials/guide.md",
+        "trials/text/request.md"
+      ],
+      "first": "trials/text/first.sfig",
+      "humanEdits": 0,
+      "firstImport": true,
+      "passed": true,
+      "observed": {
+        "canvas": [
+          900,
+          400
+        ],
+        "groups": [
+          {
+            "title": "Temporal",
+            "parent": null,
+            "box": [
+              194,
+              25,
+              340,
+              150
+            ],
+            "frameFill": "#f0f5ff",
+            "members": [
+              "Encode",
+              "Split"
+            ]
+          },
+          {
+            "title": "Context",
+            "parent": null,
+            "box": [
+              194,
+              225,
+              340,
+              150
+            ],
+            "frameFill": "#effaf6",
+            "members": [
+              "Memory"
+            ]
+          }
+        ],
+        "blocks": {
+          "Input": {
+            "box": [
+              26,
+              170,
+              104,
+              60
+            ],
+            "fill": "#f3f5fa",
+            "stroke": "#78879c",
+            "color": "#26374e"
+          },
+          "Split": {
+            "box": [
+              218,
+              83,
+              116,
+              60
+            ],
+            "fill": "#dce9ff",
+            "stroke": "#688bd2",
+            "color": "#243d71"
+          },
+          "Encode": {
+            "box": [
+              394,
+              83,
+              116,
+              60
+            ],
+            "fill": "#dce9ff",
+            "stroke": "#688bd2",
+            "color": "#243d71"
+          },
+          "Memory": {
+            "box": [
+              288,
+              283,
+              152,
+              60
+            ],
+            "fill": "#d5f1e7",
+            "stroke": "#54a38c",
+            "color": "#195846"
+          },
+          "Fusion": {
+            "box": [
+              606,
+              165,
+              118,
+              70
+            ],
+            "fill": "#f0e8fc",
+            "stroke": "#9972bf",
+            "color": "#583879"
+          },
+          "Output": {
+            "box": [
+              774,
+              170,
+              104,
+              60
+            ],
+            "fill": "#f3f5fa",
+            "stroke": "#78879c",
+            "color": "#26374e"
+          }
+        },
+        "headings": {
+          "Temporal": [
+            218,
+            37,
+            292,
+            28
+          ],
+          "Context": [
+            218,
+            237,
+            292,
+            28
+          ]
+        },
+        "links": [
+          {
+            "label": "Input → Split",
+            "points": [
+              [
+                130,
+                200
+              ],
+              [
+                162,
+                200
+              ],
+              [
+                162,
+                113
+              ],
+              [
+                218,
+                113
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Input → Memory",
+            "points": [
+              [
+                130,
+                200
+              ],
+              [
+                162,
+                200
+              ],
+              [
+                162,
+                313
+              ],
+              [
+                288,
+                313
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Split → Encode",
+            "points": [
+              [
+                334,
+                113
+              ],
+              [
+                394,
+                113
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Encode → Fusion",
+            "points": [
+              [
+                510,
+                113
+              ],
+              [
+                665,
+                113
+              ],
+              [
+                665,
+                165
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Memory → Fusion",
+            "points": [
+              [
+                440,
+                313
+              ],
+              [
+                665,
+                313
+              ],
+              [
+                665,
+                235
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          },
+          {
+            "label": "Fusion → Output",
+            "points": [
+              [
+                724,
+                200
+              ],
+              [
+                774,
+                200
+              ]
+            ],
+            "strokeWidth": 2,
+            "parent": null
+          }
+        ],
+        "labels": [
+          "Context",
+          "Encode",
+          "Fusion",
+          "Input",
+          "Memory",
+          "Output",
+          "Split",
+          "Temporal"
+        ],
+        "hidden": [],
+        "outside": []
+      },
+      "checks": {
+        "roundTrip": true,
+        "svg": true,
+        "canvas": true,
+        "labels": true,
+        "links": true,
+        "grouping": true,
+        "visible": true,
+        "branchesOrdered": true,
+        "distinctFills": true,
+        "leftToRight": true
+      }
+    }
+  ],
+  "sha256": {
+    "trials/guide.md": "12ce33770f96c4415629c5a54b3b3036ccd33ef7a241158a0fe14ded401b2079",
+    "references/branches.png": "eb7a492d827f18b4d83a77c5ed1563873147b228c26c1af7609c81110b57e44c",
+    "examples/branches.sfig": "db7757a37c363b0b1ac22e7bc15da223bae0f4a8561b2d6739b5028eaf4e3ee3",
+    "trials/read1/first.sfig": "c979ee9c8370849ed0a5600f4c9da31e23d73fc76da2df9f2b29cb34a32d13ec",
+    "trials/read1/request.md": "217e83406d5f24891cca4702b121aa80e1cf6d269802a8c57a5717ffc6ebec27",
+    "trials/read2/first.sfig": "4610634096442eeb9eb7e5f8fb802b974c61fba0ca7d8bb7eeb742087dbe7a50",
+    "trials/read2/request.md": "217e83406d5f24891cca4702b121aa80e1cf6d269802a8c57a5717ffc6ebec27",
+    "trials/text/first.sfig": "d34ee631792b0b9b0d8d8779a5995aeffa167713cfd6334fdabb97384743a4ef",
+    "trials/text/request.md": "8ea5243b5fb8081d43f4b8663098b6e264f986efdeefa4103430c23612b78e08"
+  }
+}

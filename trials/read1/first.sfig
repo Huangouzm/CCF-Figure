@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "name": "Dual-branch encoder",
+  "canvas": {"width": 1080, "height": 560, "background": "#ffffff"},
+  "styles": {
+    "heading": {"fontFamily": "Arial", "fontSize": 30, "fontWeight": 700, "color": "#1e2b4a", "align": "center"},
+    "branchLabel": {"fontFamily": "Arial", "fontSize": 20, "fontWeight": 700, "align": "center"},
+    "terminal": {"fill": "#eff5ff", "stroke": "#275fe7", "strokeWidth": 1.8, "radius": 12, "fontFamily": "Arial", "fontWeight": 700, "fontSize": 20, "color": "#3063bd"},
+    "localOp": {"fill": "#ffffff", "stroke": "#6354e5", "strokeWidth": 1.8, "radius": 8, "fontFamily": "Arial", "fontWeight": 700, "fontSize": 20, "color": "#6350d4"},
+    "globalOp": {"fill": "#ffffff", "stroke": "#008c7d", "strokeWidth": 1.8, "radius": 8, "fontFamily": "Arial", "fontWeight": 700, "fontSize": 20, "color": "#008577"}
+  },
+  "elements": [
+    {"id": "title", "type": "text", "x": 0, "y": 24, "w": 1080, "h": 44, "text": "Dual-branch encoder", "styleRef": "heading"},
+    {"id": "input", "type": "block", "x": 24, "y": 300, "w": 118, "h": 74, "text": "Input", "styleRef": "terminal"},
+    {
+      "id": "extraction", "type": "group", "name": "Parallel feature extraction", "x": 192, "y": 94, "w": 558, "h": 420,
+      "children": [
+        {"id": "extractionFrame", "type": "rect", "x": 0, "y": 0, "w": 558, "h": 420, "style": {"fill": "#f8faff", "stroke": "#9caed3", "strokeWidth": 1.6, "radius": 18, "dash": [7, 5]}},
+        {"id": "extractionLabel", "type": "text", "x": 0, "y": 14, "w": 558, "h": 34, "text": "Parallel feature extraction", "styleRef": "heading", "style": {"fontSize": 21}},
+        {
+          "id": "localBranch", "type": "group", "name": "Local branch", "x": 34, "y": 64, "w": 490, "h": 150,
+          "children": [
+            {"id": "localFrame", "type": "rect", "x": 0, "y": 0, "w": 490, "h": 150, "style": {"fill": "#f3f1ff", "stroke": "#bdb5ff", "strokeWidth": 1.4, "radius": 12}},
+            {"id": "localLabel", "type": "text", "x": 0, "y": 12, "w": 490, "h": 32, "text": "Local branch", "styleRef": "branchLabel", "style": {"color": "#6350d4"}},
+            {"id": "conv", "type": "block", "x": 35, "y": 60, "w": 180, "h": 60, "text": "Conv 1D", "styleRef": "localOp"},
+            {"id": "gelu", "type": "block", "x": 275, "y": 60, "w": 180, "h": 60, "text": "GELU", "styleRef": "localOp"}
+          ]
+        },
+        {
+          "id": "globalBranch", "type": "group", "name": "Global branch", "x": 34, "y": 242, "w": 490, "h": 150,
+          "children": [
+            {"id": "globalFrame", "type": "rect", "x": 0, "y": 0, "w": 490, "h": 150, "style": {"fill": "#eaf9f5", "stroke": "#74d8c5", "strokeWidth": 1.4, "radius": 12}},
+            {"id": "globalLabel", "type": "text", "x": 0, "y": 12, "w": 490, "h": 32, "text": "Global branch", "styleRef": "branchLabel", "style": {"color": "#008577"}},
+            {"id": "attention", "type": "block", "x": 35, "y": 60, "w": 180, "h": 60, "text": "Self-attention", "styleRef": "globalOp"},
+            {"id": "norm", "type": "block", "x": 275, "y": 60, "w": 180, "h": 60, "text": "LayerNorm", "styleRef": "globalOp"}
+          ]
+        }
+      ]
+    },
+    {"id": "fuse", "type": "block", "x": 804, "y": 300, "w": 106, "h": 74, "text": "Fuse", "styleRef": "terminal", "style": {"fill": "#fff4e5", "stroke": "#ce5700", "color": "#bd5f16"}},
+    {"id": "output", "type": "block", "x": 954, "y": 300, "w": 102, "h": 74, "text": "Output", "styleRef": "terminal"},
+    {"id": "inputToConv", "type": "arrow", "from": "input", "to": "conv", "fromAnchor": "right", "toAnchor": "left", "points": [[168, 337], [168, 248]], "style": {"stroke": "#455579", "strokeWidth": 2}},
+    {"id": "inputToAttention", "type": "arrow", "from": "input", "to": "attention", "fromAnchor": "right", "toAnchor": "left", "points": [[168, 337], [168, 426]], "style": {"stroke": "#455579", "strokeWidth": 2}},
+    {"id": "convToGelu", "type": "arrow", "from": "conv", "to": "gelu", "fromAnchor": "right", "toAnchor": "left", "style": {"stroke": "#455579", "strokeWidth": 2}},
+    {"id": "attentionToNorm", "type": "arrow", "from": "attention", "to": "norm", "fromAnchor": "right", "toAnchor": "left", "style": {"stroke": "#455579", "strokeWidth": 2}},
+    {"id": "geluToFuse", "type": "arrow", "from": "gelu", "to": "fuse", "fromAnchor": "right", "toAnchor": "left", "points": [[778, 248], [778, 337]], "style": {"stroke": "#455579", "strokeWidth": 2}},
+    {"id": "normToFuse", "type": "arrow", "from": "norm", "to": "fuse", "fromAnchor": "right", "toAnchor": "left", "points": [[778, 426], [778, 337]], "style": {"stroke": "#455579", "strokeWidth": 2}},
+    {"id": "fuseToOutput", "type": "arrow", "from": "fuse", "to": "output", "fromAnchor": "right", "toAnchor": "left", "style": {"stroke": "#455579", "strokeWidth": 2}}
+  ]
+}

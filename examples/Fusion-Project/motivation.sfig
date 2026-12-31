@@ -1,0 +1,2498 @@
+{
+  "version": "1.0",
+  "name": "Why forecasts need context",
+  "canvas": {
+    "width": 1200,
+    "height": 556,
+    "background": "#ffffff"
+  },
+  "theme": {
+    "fontFamily": "Arial, sans-serif"
+  },
+  "meta": {
+    "demo": true,
+    "description": "Synthetic hourly energy demand at a school, normalized to a 0 to 100 scale.",
+    "series": {
+      "history": [
+        16,
+        15,
+        14,
+        13,
+        13,
+        16,
+        23,
+        36,
+        58,
+        69,
+        77,
+        82,
+        70,
+        66,
+        78,
+        83,
+        76,
+        63,
+        47,
+        34,
+        28,
+        22,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        14,
+        17,
+        24,
+        39,
+        61,
+        73,
+        82,
+        87,
+        74,
+        70,
+        83,
+        88,
+        81,
+        67,
+        50,
+        36,
+        30,
+        23,
+        20,
+        19,
+        16,
+        15,
+        14,
+        13,
+        13,
+        16,
+        22,
+        35,
+        56,
+        67,
+        74,
+        79,
+        68,
+        64,
+        75,
+        80,
+        73,
+        61,
+        46,
+        33,
+        27,
+        21,
+        19,
+        18,
+        17
+      ],
+      "schoolDay": [
+        17,
+        16,
+        15,
+        14,
+        14,
+        17,
+        24,
+        38,
+        60,
+        72,
+        80,
+        85,
+        73,
+        69,
+        81,
+        86,
+        79,
+        66,
+        49,
+        35,
+        29,
+        23,
+        20,
+        19,
+        17
+      ],
+      "holiday": [
+        17,
+        16,
+        15,
+        14,
+        14,
+        16,
+        17,
+        18,
+        21,
+        24,
+        26,
+        25,
+        24,
+        22,
+        23,
+        26,
+        25,
+        23,
+        22,
+        21,
+        19,
+        19,
+        18,
+        17,
+        17
+      ]
+    }
+  },
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 26,
+      "y": 12,
+      "w": 944,
+      "h": 42,
+      "text": "One history, two possible futures",
+      "style": {
+        "fontSize": 34,
+        "color": "#172d48",
+        "align": "left",
+        "fontWeight": 700
+      }
+    },
+    {
+      "id": "demo",
+      "type": "block",
+      "x": 978,
+      "y": 15,
+      "w": 194,
+      "h": 34,
+      "text": "Illustrative data",
+      "style": {
+        "fill": "#fff2d9",
+        "stroke": "none",
+        "color": "#865107",
+        "fontSize": 18,
+        "fontWeight": 700,
+        "radius": 6
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "x": 27,
+      "y": 56,
+      "w": 1145,
+      "h": 29,
+      "text": "Daily electricity use depends on whether the school will open tomorrow.",
+      "style": {
+        "fontSize": 21,
+        "color": "#506781",
+        "align": "left",
+        "fontWeight": 400
+      }
+    },
+    {
+      "id": "separator",
+      "type": "polyline",
+      "points": [
+        [
+          28,
+          101
+        ],
+        [
+          1172,
+          101
+        ]
+      ],
+      "style": {
+        "stroke": "#d3dfe9",
+        "strokeWidth": 1.4
+      }
+    },
+    {
+      "id": "past_heading",
+      "type": "text",
+      "x": 28,
+      "y": 116,
+      "w": 402,
+      "h": 30,
+      "text": "(a)  Observed demand",
+      "style": {
+        "fontSize": 22,
+        "color": "#172d48",
+        "align": "left",
+        "fontWeight": 700
+      }
+    },
+    {
+      "id": "event_heading",
+      "type": "text",
+      "x": 474,
+      "y": 116,
+      "w": 274,
+      "h": 30,
+      "text": "(b)  Calendar context",
+      "style": {
+        "fontSize": 22,
+        "color": "#172d48",
+        "align": "left",
+        "fontWeight": 700
+      }
+    },
+    {
+      "id": "future_heading",
+      "type": "text",
+      "x": 818,
+      "y": 116,
+      "w": 365,
+      "h": 30,
+      "text": "(c)  Next 24 hours",
+      "style": {
+        "fontSize": 22,
+        "color": "#172d48",
+        "align": "left",
+        "fontWeight": 700
+      }
+    },
+    {
+      "id": "past",
+      "type": "group",
+      "x": 28,
+      "y": 176,
+      "w": 378,
+      "h": 304,
+      "children": [
+        {
+          "id": "past_panel",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 378,
+          "h": 304,
+          "style": {
+            "fill": "#f3f7fb",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 12
+          }
+        },
+        {
+          "id": "unit",
+          "type": "text",
+          "x": 22,
+          "y": 16,
+          "w": 340,
+          "h": 27,
+          "text": "Demand index  /  hourly",
+          "style": {
+            "fontSize": 19,
+            "color": "#274b71",
+            "align": "left",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "observed",
+          "type": "group",
+          "x": 60,
+          "y": 72,
+          "w": 291,
+          "h": 177,
+          "children": [
+            {
+              "id": "observed_level0",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  177
+                ],
+                [
+                  291,
+                  177
+                ]
+              ],
+              "style": {
+                "stroke": "#506781",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "observed_tick0",
+              "type": "text",
+              "x": -46,
+              "y": 164,
+              "w": 38,
+              "h": 25,
+              "text": "0",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "observed_level50",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  88.5
+                ],
+                [
+                  291,
+                  88.5
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "observed_tick50",
+              "type": "text",
+              "x": -46,
+              "y": 75.5,
+              "w": 38,
+              "h": 25,
+              "text": "50",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "observed_level100",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  291,
+                  0
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "observed_tick100",
+              "type": "text",
+              "x": -46,
+              "y": -13,
+              "w": 38,
+              "h": 25,
+              "text": "100",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "observed_hour0",
+              "type": "text",
+              "x": 5.5,
+              "y": 183,
+              "w": 86,
+              "h": 25,
+              "text": "Day 1",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "observed_guide1",
+              "type": "polyline",
+              "points": [
+                [
+                  97,
+                  0
+                ],
+                [
+                  97,
+                  177
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "observed_hour1",
+              "type": "text",
+              "x": 102.5,
+              "y": 183,
+              "w": 86,
+              "h": 25,
+              "text": "Day 2",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "observed_guide2",
+              "type": "polyline",
+              "points": [
+                [
+                  194,
+                  0
+                ],
+                [
+                  194,
+                  177
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "observed_hour2",
+              "type": "text",
+              "x": 199.5,
+              "y": 183,
+              "w": 86,
+              "h": 25,
+              "text": "Day 3",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "observed_area",
+              "type": "polygon",
+              "points": [
+                [
+                  0,
+                  177
+                ],
+                [
+                  0,
+                  148.68
+                ],
+                [
+                  4.04,
+                  150.45
+                ],
+                [
+                  8.08,
+                  152.22
+                ],
+                [
+                  12.13,
+                  153.99
+                ],
+                [
+                  16.17,
+                  153.99
+                ],
+                [
+                  20.21,
+                  148.68
+                ],
+                [
+                  24.25,
+                  136.29
+                ],
+                [
+                  28.29,
+                  113.28
+                ],
+                [
+                  32.33,
+                  74.34
+                ],
+                [
+                  36.38,
+                  54.87
+                ],
+                [
+                  40.42,
+                  40.71
+                ],
+                [
+                  44.46,
+                  31.86
+                ],
+                [
+                  48.5,
+                  53.1
+                ],
+                [
+                  52.54,
+                  60.18
+                ],
+                [
+                  56.58,
+                  38.94
+                ],
+                [
+                  60.63,
+                  30.09
+                ],
+                [
+                  64.67,
+                  42.48
+                ],
+                [
+                  68.71,
+                  65.49
+                ],
+                [
+                  72.75,
+                  93.81
+                ],
+                [
+                  76.79,
+                  116.82
+                ],
+                [
+                  80.83,
+                  127.44
+                ],
+                [
+                  84.88,
+                  138.06
+                ],
+                [
+                  88.92,
+                  143.37
+                ],
+                [
+                  92.96,
+                  145.14
+                ],
+                [
+                  97,
+                  146.91
+                ],
+                [
+                  101.04,
+                  148.68
+                ],
+                [
+                  105.08,
+                  150.45
+                ],
+                [
+                  109.13,
+                  152.22
+                ],
+                [
+                  113.17,
+                  152.22
+                ],
+                [
+                  117.21,
+                  146.91
+                ],
+                [
+                  121.25,
+                  134.52
+                ],
+                [
+                  125.29,
+                  107.97
+                ],
+                [
+                  129.33,
+                  69.03
+                ],
+                [
+                  133.38,
+                  47.79
+                ],
+                [
+                  137.42,
+                  31.86
+                ],
+                [
+                  141.46,
+                  23.01
+                ],
+                [
+                  145.5,
+                  46.02
+                ],
+                [
+                  149.54,
+                  53.1
+                ],
+                [
+                  153.58,
+                  30.09
+                ],
+                [
+                  157.63,
+                  21.24
+                ],
+                [
+                  161.67,
+                  33.63
+                ],
+                [
+                  165.71,
+                  58.41
+                ],
+                [
+                  169.75,
+                  88.5
+                ],
+                [
+                  173.79,
+                  113.28
+                ],
+                [
+                  177.83,
+                  123.9
+                ],
+                [
+                  181.88,
+                  136.29
+                ],
+                [
+                  185.92,
+                  141.6
+                ],
+                [
+                  189.96,
+                  143.37
+                ],
+                [
+                  194,
+                  148.68
+                ],
+                [
+                  198.04,
+                  150.45
+                ],
+                [
+                  202.08,
+                  152.22
+                ],
+                [
+                  206.13,
+                  153.99
+                ],
+                [
+                  210.17,
+                  153.99
+                ],
+                [
+                  214.21,
+                  148.68
+                ],
+                [
+                  218.25,
+                  138.06
+                ],
+                [
+                  222.29,
+                  115.05
+                ],
+                [
+                  226.33,
+                  77.88
+                ],
+                [
+                  230.38,
+                  58.41
+                ],
+                [
+                  234.42,
+                  46.02
+                ],
+                [
+                  238.46,
+                  37.17
+                ],
+                [
+                  242.5,
+                  56.64
+                ],
+                [
+                  246.54,
+                  63.72
+                ],
+                [
+                  250.58,
+                  44.25
+                ],
+                [
+                  254.63,
+                  35.4
+                ],
+                [
+                  258.67,
+                  47.79
+                ],
+                [
+                  262.71,
+                  69.03
+                ],
+                [
+                  266.75,
+                  95.58
+                ],
+                [
+                  270.79,
+                  118.59
+                ],
+                [
+                  274.83,
+                  129.21
+                ],
+                [
+                  278.88,
+                  139.83
+                ],
+                [
+                  282.92,
+                  143.37
+                ],
+                [
+                  286.96,
+                  145.14
+                ],
+                [
+                  291,
+                  146.91
+                ],
+                [
+                  291,
+                  177
+                ]
+              ],
+              "style": {
+                "fill": "#274b71",
+                "opacity": 0.09,
+                "stroke": "none"
+              }
+            },
+            {
+              "id": "observed_signal",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  148.68
+                ],
+                [
+                  4.04,
+                  150.45
+                ],
+                [
+                  8.08,
+                  152.22
+                ],
+                [
+                  12.13,
+                  153.99
+                ],
+                [
+                  16.17,
+                  153.99
+                ],
+                [
+                  20.21,
+                  148.68
+                ],
+                [
+                  24.25,
+                  136.29
+                ],
+                [
+                  28.29,
+                  113.28
+                ],
+                [
+                  32.33,
+                  74.34
+                ],
+                [
+                  36.38,
+                  54.87
+                ],
+                [
+                  40.42,
+                  40.71
+                ],
+                [
+                  44.46,
+                  31.86
+                ],
+                [
+                  48.5,
+                  53.1
+                ],
+                [
+                  52.54,
+                  60.18
+                ],
+                [
+                  56.58,
+                  38.94
+                ],
+                [
+                  60.63,
+                  30.09
+                ],
+                [
+                  64.67,
+                  42.48
+                ],
+                [
+                  68.71,
+                  65.49
+                ],
+                [
+                  72.75,
+                  93.81
+                ],
+                [
+                  76.79,
+                  116.82
+                ],
+                [
+                  80.83,
+                  127.44
+                ],
+                [
+                  84.88,
+                  138.06
+                ],
+                [
+                  88.92,
+                  143.37
+                ],
+                [
+                  92.96,
+                  145.14
+                ],
+                [
+                  97,
+                  146.91
+                ],
+                [
+                  101.04,
+                  148.68
+                ],
+                [
+                  105.08,
+                  150.45
+                ],
+                [
+                  109.13,
+                  152.22
+                ],
+                [
+                  113.17,
+                  152.22
+                ],
+                [
+                  117.21,
+                  146.91
+                ],
+                [
+                  121.25,
+                  134.52
+                ],
+                [
+                  125.29,
+                  107.97
+                ],
+                [
+                  129.33,
+                  69.03
+                ],
+                [
+                  133.38,
+                  47.79
+                ],
+                [
+                  137.42,
+                  31.86
+                ],
+                [
+                  141.46,
+                  23.01
+                ],
+                [
+                  145.5,
+                  46.02
+                ],
+                [
+                  149.54,
+                  53.1
+                ],
+                [
+                  153.58,
+                  30.09
+                ],
+                [
+                  157.63,
+                  21.24
+                ],
+                [
+                  161.67,
+                  33.63
+                ],
+                [
+                  165.71,
+                  58.41
+                ],
+                [
+                  169.75,
+                  88.5
+                ],
+                [
+                  173.79,
+                  113.28
+                ],
+                [
+                  177.83,
+                  123.9
+                ],
+                [
+                  181.88,
+                  136.29
+                ],
+                [
+                  185.92,
+                  141.6
+                ],
+                [
+                  189.96,
+                  143.37
+                ],
+                [
+                  194,
+                  148.68
+                ],
+                [
+                  198.04,
+                  150.45
+                ],
+                [
+                  202.08,
+                  152.22
+                ],
+                [
+                  206.13,
+                  153.99
+                ],
+                [
+                  210.17,
+                  153.99
+                ],
+                [
+                  214.21,
+                  148.68
+                ],
+                [
+                  218.25,
+                  138.06
+                ],
+                [
+                  222.29,
+                  115.05
+                ],
+                [
+                  226.33,
+                  77.88
+                ],
+                [
+                  230.38,
+                  58.41
+                ],
+                [
+                  234.42,
+                  46.02
+                ],
+                [
+                  238.46,
+                  37.17
+                ],
+                [
+                  242.5,
+                  56.64
+                ],
+                [
+                  246.54,
+                  63.72
+                ],
+                [
+                  250.58,
+                  44.25
+                ],
+                [
+                  254.63,
+                  35.4
+                ],
+                [
+                  258.67,
+                  47.79
+                ],
+                [
+                  262.71,
+                  69.03
+                ],
+                [
+                  266.75,
+                  95.58
+                ],
+                [
+                  270.79,
+                  118.59
+                ],
+                [
+                  274.83,
+                  129.21
+                ],
+                [
+                  278.88,
+                  139.83
+                ],
+                [
+                  282.92,
+                  143.37
+                ],
+                [
+                  286.96,
+                  145.14
+                ],
+                [
+                  291,
+                  146.91
+                ]
+              ],
+              "style": {
+                "stroke": "#274b71",
+                "strokeWidth": 3.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "type": "group",
+      "x": 474,
+      "y": 184,
+      "w": 252,
+      "h": 126,
+      "children": [
+        {
+          "id": "open_box",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 252,
+          "h": 126,
+          "style": {
+            "fill": "#e7f6f2",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 12
+          }
+        },
+        {
+          "id": "open_calendar",
+          "type": "group",
+          "x": 20,
+          "y": 18,
+          "w": 30,
+          "h": 30,
+          "children": [
+            {
+              "id": "open_outline",
+              "type": "rect",
+              "x": 1,
+              "y": 4,
+              "w": 28,
+              "h": 24,
+              "style": {
+                "fill": "#ffffff",
+                "stroke": "#08786c",
+                "strokeWidth": 1.6,
+                "radius": 4
+              }
+            },
+            {
+              "id": "open_bar",
+              "type": "rect",
+              "x": 1,
+              "y": 5,
+              "w": 28,
+              "h": 6,
+              "style": {
+                "fill": "#08786c",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 0
+              }
+            },
+            {
+              "id": "open_tab8",
+              "type": "rect",
+              "x": 7,
+              "y": 0,
+              "w": 3,
+              "h": 8,
+              "style": {
+                "fill": "#08786c",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 1
+              }
+            },
+            {
+              "id": "open_tab22",
+              "type": "rect",
+              "x": 21,
+              "y": 0,
+              "w": 3,
+              "h": 8,
+              "style": {
+                "fill": "#08786c",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 1
+              }
+            },
+            {
+              "id": "open_mark",
+              "type": "polyline",
+              "points": [
+                [
+                  9,
+                  18
+                ],
+                [
+                  13,
+                  22
+                ],
+                [
+                  21,
+                  14
+                ]
+              ],
+              "style": {
+                "stroke": "#08786c",
+                "strokeWidth": 2.6
+              }
+            }
+          ]
+        },
+        {
+          "id": "open_title",
+          "type": "text",
+          "x": 62,
+          "y": 18,
+          "w": 183,
+          "h": 30,
+          "text": "School day",
+          "style": {
+            "fontSize": 22,
+            "color": "#08786c",
+            "align": "left",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "open_caption",
+          "type": "text",
+          "x": 20,
+          "y": 59,
+          "w": 218,
+          "h": 26,
+          "text": "Classes in session",
+          "style": {
+            "fontSize": 18,
+            "color": "#172d48",
+            "align": "left",
+            "fontWeight": 400
+          }
+        },
+        {
+          "id": "open_detail",
+          "type": "text",
+          "x": 20,
+          "y": 85,
+          "w": 218,
+          "h": 26,
+          "text": "Full building use",
+          "style": {
+            "fontSize": 18,
+            "color": "#506781",
+            "align": "left",
+            "fontWeight": 400
+          }
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "type": "group",
+      "x": 474,
+      "y": 349,
+      "w": 252,
+      "h": 126,
+      "children": [
+        {
+          "id": "closed_box",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 252,
+          "h": 126,
+          "style": {
+            "fill": "#fff1e5",
+            "stroke": "none",
+            "strokeWidth": 1.6,
+            "radius": 12
+          }
+        },
+        {
+          "id": "closed_calendar",
+          "type": "group",
+          "x": 20,
+          "y": 18,
+          "w": 30,
+          "h": 30,
+          "children": [
+            {
+              "id": "closed_outline",
+              "type": "rect",
+              "x": 1,
+              "y": 4,
+              "w": 28,
+              "h": 24,
+              "style": {
+                "fill": "#ffffff",
+                "stroke": "#b0521a",
+                "strokeWidth": 1.6,
+                "radius": 4
+              }
+            },
+            {
+              "id": "closed_bar",
+              "type": "rect",
+              "x": 1,
+              "y": 5,
+              "w": 28,
+              "h": 6,
+              "style": {
+                "fill": "#b0521a",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 0
+              }
+            },
+            {
+              "id": "closed_tab8",
+              "type": "rect",
+              "x": 7,
+              "y": 0,
+              "w": 3,
+              "h": 8,
+              "style": {
+                "fill": "#b0521a",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 1
+              }
+            },
+            {
+              "id": "closed_tab22",
+              "type": "rect",
+              "x": 21,
+              "y": 0,
+              "w": 3,
+              "h": 8,
+              "style": {
+                "fill": "#b0521a",
+                "stroke": "none",
+                "strokeWidth": 1.6,
+                "radius": 1
+              }
+            },
+            {
+              "id": "closed_mark",
+              "type": "polyline",
+              "points": [
+                [
+                  9,
+                  18
+                ],
+                [
+                  21,
+                  18
+                ]
+              ],
+              "style": {
+                "stroke": "#b0521a",
+                "strokeWidth": 2.6
+              }
+            }
+          ]
+        },
+        {
+          "id": "closed_title",
+          "type": "text",
+          "x": 62,
+          "y": 18,
+          "w": 183,
+          "h": 30,
+          "text": "School holiday",
+          "style": {
+            "fontSize": 22,
+            "color": "#b0521a",
+            "align": "left",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "closed_caption",
+          "type": "text",
+          "x": 20,
+          "y": 59,
+          "w": 218,
+          "h": 26,
+          "text": "No classes scheduled",
+          "style": {
+            "fontSize": 18,
+            "color": "#172d48",
+            "align": "left",
+            "fontWeight": 400
+          }
+        },
+        {
+          "id": "closed_detail",
+          "type": "text",
+          "x": 20,
+          "y": 85,
+          "w": 218,
+          "h": 26,
+          "text": "Essential loads only",
+          "style": {
+            "fontSize": 18,
+            "color": "#506781",
+            "align": "left",
+            "fontWeight": 400
+          }
+        }
+      ]
+    },
+    {
+      "id": "day",
+      "type": "group",
+      "x": 804,
+      "y": 184,
+      "w": 364,
+      "h": 126,
+      "children": [
+        {
+          "id": "teaching",
+          "type": "group",
+          "x": 58,
+          "y": 8,
+          "w": 301,
+          "h": 92,
+          "children": [
+            {
+              "id": "teaching_level0",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  92
+                ],
+                [
+                  301,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#506781",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "teaching_tick0",
+              "type": "text",
+              "x": -46,
+              "y": 79,
+              "w": 38,
+              "h": 25,
+              "text": "0",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_level50",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  46
+                ],
+                [
+                  301,
+                  46
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "teaching_tick50",
+              "type": "text",
+              "x": -46,
+              "y": 33,
+              "w": 38,
+              "h": 25,
+              "text": "50",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_level100",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  301,
+                  0
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "teaching_tick100",
+              "type": "text",
+              "x": -46,
+              "y": -13,
+              "w": 38,
+              "h": 25,
+              "text": "100",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_hour0",
+              "type": "text",
+              "x": -17,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "00",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_guide1",
+              "type": "polyline",
+              "points": [
+                [
+                  75.25,
+                  0
+                ],
+                [
+                  75.25,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "teaching_hour1",
+              "type": "text",
+              "x": 58.25,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "06",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_guide2",
+              "type": "polyline",
+              "points": [
+                [
+                  150.5,
+                  0
+                ],
+                [
+                  150.5,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "teaching_hour2",
+              "type": "text",
+              "x": 133.5,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "12",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_guide3",
+              "type": "polyline",
+              "points": [
+                [
+                  225.75,
+                  0
+                ],
+                [
+                  225.75,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "teaching_hour3",
+              "type": "text",
+              "x": 208.75,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "18",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_hour4",
+              "type": "text",
+              "x": 284,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "24",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "teaching_area",
+              "type": "polygon",
+              "points": [
+                [
+                  0,
+                  92
+                ],
+                [
+                  0,
+                  76.36
+                ],
+                [
+                  12.54,
+                  77.28
+                ],
+                [
+                  25.08,
+                  78.2
+                ],
+                [
+                  37.63,
+                  79.12
+                ],
+                [
+                  50.17,
+                  79.12
+                ],
+                [
+                  62.71,
+                  76.36
+                ],
+                [
+                  75.25,
+                  69.92
+                ],
+                [
+                  87.79,
+                  57.04
+                ],
+                [
+                  100.33,
+                  36.8
+                ],
+                [
+                  112.88,
+                  25.76
+                ],
+                [
+                  125.42,
+                  18.4
+                ],
+                [
+                  137.96,
+                  13.8
+                ],
+                [
+                  150.5,
+                  24.84
+                ],
+                [
+                  163.04,
+                  28.52
+                ],
+                [
+                  175.58,
+                  17.48
+                ],
+                [
+                  188.13,
+                  12.88
+                ],
+                [
+                  200.67,
+                  19.32
+                ],
+                [
+                  213.21,
+                  31.28
+                ],
+                [
+                  225.75,
+                  46.92
+                ],
+                [
+                  238.29,
+                  59.8
+                ],
+                [
+                  250.83,
+                  65.32
+                ],
+                [
+                  263.38,
+                  70.84
+                ],
+                [
+                  275.92,
+                  73.6
+                ],
+                [
+                  288.46,
+                  74.52
+                ],
+                [
+                  301,
+                  76.36
+                ],
+                [
+                  301,
+                  92
+                ]
+              ],
+              "style": {
+                "fill": "#08786c",
+                "opacity": 0.09,
+                "stroke": "none"
+              }
+            },
+            {
+              "id": "teaching_signal",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  76.36
+                ],
+                [
+                  12.54,
+                  77.28
+                ],
+                [
+                  25.08,
+                  78.2
+                ],
+                [
+                  37.63,
+                  79.12
+                ],
+                [
+                  50.17,
+                  79.12
+                ],
+                [
+                  62.71,
+                  76.36
+                ],
+                [
+                  75.25,
+                  69.92
+                ],
+                [
+                  87.79,
+                  57.04
+                ],
+                [
+                  100.33,
+                  36.8
+                ],
+                [
+                  112.88,
+                  25.76
+                ],
+                [
+                  125.42,
+                  18.4
+                ],
+                [
+                  137.96,
+                  13.8
+                ],
+                [
+                  150.5,
+                  24.84
+                ],
+                [
+                  163.04,
+                  28.52
+                ],
+                [
+                  175.58,
+                  17.48
+                ],
+                [
+                  188.13,
+                  12.88
+                ],
+                [
+                  200.67,
+                  19.32
+                ],
+                [
+                  213.21,
+                  31.28
+                ],
+                [
+                  225.75,
+                  46.92
+                ],
+                [
+                  238.29,
+                  59.8
+                ],
+                [
+                  250.83,
+                  65.32
+                ],
+                [
+                  263.38,
+                  70.84
+                ],
+                [
+                  275.92,
+                  73.6
+                ],
+                [
+                  288.46,
+                  74.52
+                ],
+                [
+                  301,
+                  76.36
+                ]
+              ],
+              "style": {
+                "stroke": "#08786c",
+                "strokeWidth": 3.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "type": "group",
+      "x": 804,
+      "y": 349,
+      "w": 364,
+      "h": 126,
+      "children": [
+        {
+          "id": "holiday",
+          "type": "group",
+          "x": 58,
+          "y": 8,
+          "w": 301,
+          "h": 92,
+          "children": [
+            {
+              "id": "holiday_level0",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  92
+                ],
+                [
+                  301,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#506781",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "holiday_tick0",
+              "type": "text",
+              "x": -46,
+              "y": 79,
+              "w": 38,
+              "h": 25,
+              "text": "0",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_level50",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  46
+                ],
+                [
+                  301,
+                  46
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "holiday_tick50",
+              "type": "text",
+              "x": -46,
+              "y": 33,
+              "w": 38,
+              "h": 25,
+              "text": "50",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_level100",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  301,
+                  0
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.4
+              }
+            },
+            {
+              "id": "holiday_tick100",
+              "type": "text",
+              "x": -46,
+              "y": -13,
+              "w": 38,
+              "h": 25,
+              "text": "100",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "right",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_hour0",
+              "type": "text",
+              "x": -17,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "00",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_guide1",
+              "type": "polyline",
+              "points": [
+                [
+                  75.25,
+                  0
+                ],
+                [
+                  75.25,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "holiday_hour1",
+              "type": "text",
+              "x": 58.25,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "06",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_guide2",
+              "type": "polyline",
+              "points": [
+                [
+                  150.5,
+                  0
+                ],
+                [
+                  150.5,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "holiday_hour2",
+              "type": "text",
+              "x": 133.5,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "12",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_guide3",
+              "type": "polyline",
+              "points": [
+                [
+                  225.75,
+                  0
+                ],
+                [
+                  225.75,
+                  92
+                ]
+              ],
+              "style": {
+                "stroke": "#d3dfe9",
+                "strokeWidth": 1.3,
+                "dash": [
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "id": "holiday_hour3",
+              "type": "text",
+              "x": 208.75,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "18",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_hour4",
+              "type": "text",
+              "x": 284,
+              "y": 98,
+              "w": 34,
+              "h": 25,
+              "text": "24",
+              "style": {
+                "fontSize": 17,
+                "color": "#506781",
+                "align": "center",
+                "fontWeight": 400
+              }
+            },
+            {
+              "id": "holiday_area",
+              "type": "polygon",
+              "points": [
+                [
+                  0,
+                  92
+                ],
+                [
+                  0,
+                  76.36
+                ],
+                [
+                  12.54,
+                  77.28
+                ],
+                [
+                  25.08,
+                  78.2
+                ],
+                [
+                  37.63,
+                  79.12
+                ],
+                [
+                  50.17,
+                  79.12
+                ],
+                [
+                  62.71,
+                  77.28
+                ],
+                [
+                  75.25,
+                  76.36
+                ],
+                [
+                  87.79,
+                  75.44
+                ],
+                [
+                  100.33,
+                  72.68
+                ],
+                [
+                  112.88,
+                  69.92
+                ],
+                [
+                  125.42,
+                  68.08
+                ],
+                [
+                  137.96,
+                  69
+                ],
+                [
+                  150.5,
+                  69.92
+                ],
+                [
+                  163.04,
+                  71.76
+                ],
+                [
+                  175.58,
+                  70.84
+                ],
+                [
+                  188.13,
+                  68.08
+                ],
+                [
+                  200.67,
+                  69
+                ],
+                [
+                  213.21,
+                  70.84
+                ],
+                [
+                  225.75,
+                  71.76
+                ],
+                [
+                  238.29,
+                  72.68
+                ],
+                [
+                  250.83,
+                  74.52
+                ],
+                [
+                  263.38,
+                  74.52
+                ],
+                [
+                  275.92,
+                  75.44
+                ],
+                [
+                  288.46,
+                  76.36
+                ],
+                [
+                  301,
+                  76.36
+                ],
+                [
+                  301,
+                  92
+                ]
+              ],
+              "style": {
+                "fill": "#b0521a",
+                "opacity": 0.09,
+                "stroke": "none"
+              }
+            },
+            {
+              "id": "holiday_signal",
+              "type": "polyline",
+              "points": [
+                [
+                  0,
+                  76.36
+                ],
+                [
+                  12.54,
+                  77.28
+                ],
+                [
+                  25.08,
+                  78.2
+                ],
+                [
+                  37.63,
+                  79.12
+                ],
+                [
+                  50.17,
+                  79.12
+                ],
+                [
+                  62.71,
+                  77.28
+                ],
+                [
+                  75.25,
+                  76.36
+                ],
+                [
+                  87.79,
+                  75.44
+                ],
+                [
+                  100.33,
+                  72.68
+                ],
+                [
+                  112.88,
+                  69.92
+                ],
+                [
+                  125.42,
+                  68.08
+                ],
+                [
+                  137.96,
+                  69
+                ],
+                [
+                  150.5,
+                  69.92
+                ],
+                [
+                  163.04,
+                  71.76
+                ],
+                [
+                  175.58,
+                  70.84
+                ],
+                [
+                  188.13,
+                  68.08
+                ],
+                [
+                  200.67,
+                  69
+                ],
+                [
+                  213.21,
+                  70.84
+                ],
+                [
+                  225.75,
+                  71.76
+                ],
+                [
+                  238.29,
+                  72.68
+                ],
+                [
+                  250.83,
+                  74.52
+                ],
+                [
+                  263.38,
+                  74.52
+                ],
+                [
+                  275.92,
+                  75.44
+                ],
+                [
+                  288.46,
+                  76.36
+                ],
+                [
+                  301,
+                  76.36
+                ]
+              ],
+              "style": {
+                "stroke": "#b0521a",
+                "strokeWidth": 3.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "if_open",
+      "type": "arrow",
+      "from": "past",
+      "to": "open",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "style": {
+        "stroke": "#506781",
+        "strokeWidth": 2.4
+      },
+      "points": [
+        [
+          438,
+          328
+        ],
+        [
+          438,
+          247
+        ]
+      ]
+    },
+    {
+      "id": "if_closed",
+      "type": "arrow",
+      "from": "past",
+      "to": "closed",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "style": {
+        "stroke": "#506781",
+        "strokeWidth": 2.4
+      },
+      "points": [
+        [
+          438,
+          328
+        ],
+        [
+          438,
+          412
+        ]
+      ]
+    },
+    {
+      "id": "day_forecast",
+      "type": "arrow",
+      "from": "open",
+      "to": "day",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "style": {
+        "stroke": "#506781",
+        "strokeWidth": 2.4
+      }
+    },
+    {
+      "id": "holiday_forecast",
+      "type": "arrow",
+      "from": "closed",
+      "to": "night",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "style": {
+        "stroke": "#506781",
+        "strokeWidth": 2.4
+      }
+    },
+    {
+      "id": "bottom",
+      "type": "polyline",
+      "points": [
+        [
+          28,
+          501
+        ],
+        [
+          1172,
+          501
+        ]
+      ],
+      "style": {
+        "stroke": "#d3dfe9",
+        "strokeWidth": 1.4
+      }
+    },
+    {
+      "id": "lesson",
+      "type": "text",
+      "x": 28,
+      "y": 511,
+      "w": 1144,
+      "h": 29,
+      "text": "The observed signal is identical in both cases. The schedule distinguishes the two scenarios.",
+      "style": {
+        "fontSize": 21,
+        "color": "#172d48",
+        "align": "center",
+        "fontWeight": 700
+      }
+    }
+  ]
+}

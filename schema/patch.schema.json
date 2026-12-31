@@ -1,0 +1,237 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SFig selected changes 1.0",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/identifier"
+          },
+          "set": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 1024
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 65536
+              },
+              "style": {
+                "$ref": "#/definitions/style"
+              },
+              "x": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "y": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "w": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 100000
+              },
+              "h": {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 100000
+              },
+              "rotation": {
+                "type": "number",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/point"
+                },
+                "minItems": 0,
+                "maxItems": 20000
+              },
+              "fromAnchor": {
+                "enum": [
+                  "auto",
+                  "left",
+                  "right",
+                  "top",
+                  "bottom",
+                  "center"
+                ]
+              },
+              "toAnchor": {
+                "enum": [
+                  "auto",
+                  "left",
+                  "right",
+                  "top",
+                  "bottom",
+                  "center"
+                ]
+              },
+              "head": {
+                "type": "boolean"
+              },
+              "d": {
+                "type": "string",
+                "maxLength": 500000,
+                "pattern": "^[Mm][MmLlHhVvCcSsQqTtAaZzEe0-9,.+ \\t\\n\\r-]+$"
+              }
+            },
+            "required": [],
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "id",
+          "set"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 20000
+    }
+  },
+  "required": [
+    "version",
+    "changes"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "identifier": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "fill": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+        },
+        "stroke": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 10000
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "fontFamily": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9_ ,.'\\u00A0-\\uD7FF\\uF900-\\uFFEF-]+$"
+        },
+        "fontSize": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "fontWeight": {
+          "enum": [
+            "normal",
+            "bold",
+            100,
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900
+          ]
+        },
+        "gradient": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "maxLength": 16,
+              "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+            },
+            "to": {
+              "type": "string",
+              "maxLength": 16,
+              "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+            },
+            "angle": {
+              "type": "number",
+              "minimum": -1000000,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "shadow": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000000,
+        "maximum": 1000000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

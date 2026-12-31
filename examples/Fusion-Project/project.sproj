@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "id": "fusion-illustrative-demo-v1",
+  "name": "Fusion · 示例项目",
+  "cover": "demo-framework",
+  "figures": [
+    {
+      "id": "demo-framework",
+      "path": "framework.sfig",
+      "title": "Fusion framework",
+      "tags": [
+        "模型架构",
+        "多模态"
+      ],
+      "digest": "322a07dd5d6794f21aee9b74b4579527e818c587bd4deaa93b3ef513cd331889"
+    },
+    {
+      "id": "demo-attention",
+      "path": "attention.sfig",
+      "title": "Attention mechanism",
+      "tags": [
+        "方法机制",
+        "注意力"
+      ],
+      "digest": "706a9d7330b45f17f6118950189685170f7cead3cba2f5571f6fe12387aef7db"
+    },
+    {
+      "id": "demo-network",
+      "path": "network.sfig",
+      "title": "Residual feature classifier",
+      "tags": [
+        "网络结构",
+        "视觉"
+      ],
+      "digest": "ad2ff05a7934f81a6256bcd42822349446ec5569887c96c5ee491f37de8a72a5"
+    },
+    {
+      "id": "demo-ablation",
+      "path": "ablation.sfig",
+      "title": "Ablation by forecast horizon",
+      "tags": [
+        "消融实验",
+        "数据分析"
+      ],
+      "digest": "234da64a074e698d5a01d6b11ddeaed3d311bb73dcc67545c856c0f985624f9e"
+    },
+    {
+      "id": "demo-forecast",
+      "path": "forecast.sfig",
+      "title": "Multivariate forecasts",
+      "tags": [
+        "时间序列",
+        "可视化对比"
+      ],
+      "digest": "49841e11616e6ed55730dfe181cb463be17478013761092e10ca5c265b278011"
+    },
+    {
+      "id": "demo-motivation",
+      "path": "motivation.sfig",
+      "title": "Why forecasts need context",
+      "tags": [
+        "研究动机",
+        "时间序列"
+      ],
+      "digest": "13d890e39621efc91b1c26b60b2495fee04c3a7df9ef05bab27a56f538d1e02e"
+    }
+  ],
+  "resources": {
+    "theme": {
+      "name": "Fusion · Context",
+      "active": "double",
+      "roles": {
+        "Query": "#c7d5f4",
+        "Candidate": "#efceae"
+      },
+      "single": {
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 16,
+        "titleFont": "Arial, sans-serif",
+        "titleSize": 22,
+        "color": "#1e293b",
+        "strokeWidth": 1.5,
+        "radius": 6,
+        "head": true,
+        "arrowColor": "#334155"
+      },
+      "double": {
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 20,
+        "titleFont": "Arial, sans-serif",
+        "titleSize": 28,
+        "color": "#1e293b",
+        "strokeWidth": 2,
+        "radius": 6,
+        "head": true,
+        "arrowColor": "#334155"
+      }
+    },
+    "keep": 10,
+    "library": [
+      {
+        "id": "fusion-encoder",
+        "name": "Tokenizer → TextEncoder",
+        "category": "可编辑模块",
+        "snapshot": ".ccf/resources/text-encoder.json",
+        "bytes": 1722
+      }
+    ],
+    "versions": [
+      {
+        "id": "v-submission",
+        "name": "示例 · 投稿版",
+        "figureId": "demo-framework",
+        "auto": false,
+        "time": 1767225720000,
+        "snapshot": ".ccf/resources/submission.json",
+        "bytes": 27095
+      },
+      {
+        "id": "v-style",
+        "name": "示例 · 调整角色色",
+        "figureId": "demo-framework",
+        "auto": false,
+        "time": 1767225660000,
+        "snapshot": ".ccf/resources/style.json",
+        "bytes": 27093
+      },
+      {
+        "id": "v-initial",
+        "name": "示例 · 初版",
+        "figureId": "demo-framework",
+        "auto": false,
+        "time": 1767225600000,
+        "snapshot": ".ccf/resources/initial.json",
+        "bytes": 26909
+      }
+    ]
+  },
+  "paper": {
+    "version": 1,
+    "items": [
+      {
+        "id": "demo-framework",
+        "title": "Fusion framework",
+        "stem": "framework",
+        "label": "fig:framework",
+        "caption": "Activity classification from three feature streams. All inputs are illustrative.",
+        "section": "body"
+      },
+      {
+        "id": "demo-attention",
+        "title": "Attention mechanism",
+        "stem": "attention",
+        "label": "fig:attention",
+        "caption": "Scaled dot-product attention for a single head. The matrix is illustrative.",
+        "section": "body"
+      },
+      {
+        "id": "demo-network",
+        "title": "Residual feature classifier",
+        "stem": "network",
+        "label": "fig:network",
+        "caption": "Residual feature extraction and classification.",
+        "section": "body"
+      },
+      {
+        "id": "demo-ablation",
+        "title": "Ablation by forecast horizon",
+        "stem": "ablation",
+        "label": "fig:ablation",
+        "caption": "Illustrative ablation results for three forecast horizons, using synthetic data.",
+        "section": "body"
+      },
+      {
+        "id": "demo-forecast",
+        "title": "Multivariate forecasts",
+        "stem": "forecast",
+        "label": "fig:forecast",
+        "caption": "Illustrative multivariate forecasts on synthetic hourly data.",
+        "section": "body"
+      }
+    ],
+    "settings": {
+      "format": "pdf",
+      "columns": "double",
+      "single": 85,
+      "double": 178,
+      "dpi": 300,
+      "scope": "canvas",
+      "transparent": false,
+      "clip": true,
+      "minFont": 6,
+      "minLine": 0.25,
+      "minDpi": 300
+    },
+    "outputs": []
+  }
+}

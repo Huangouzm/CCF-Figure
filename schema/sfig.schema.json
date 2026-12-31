@@ -1,0 +1,1134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CCF-Figure SFig 1.0",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "height": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "background": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "styles": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/identifier"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/style"
+      }
+    },
+    "theme": {
+      "$ref": "#/definitions/style"
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/element"
+      },
+      "minItems": 0,
+      "maxItems": 20000
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "object",
+          "required": [
+            "kind",
+            "params"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+              "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+            },
+            "params": {
+              "type": "object",
+              "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "canvas",
+    "elements"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "style": {
+      "type": "object",
+      "properties": {
+        "fill": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+        },
+        "color": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+        },
+        "stroke": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1024
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dash": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 10000
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "fontFamily": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9_ ,.'\\u00A0-\\uD7FF\\uF900-\\uFFEF-]+$"
+        },
+        "fontSize": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "fontWeight": {
+          "enum": [
+            "normal",
+            "bold",
+            100,
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900
+          ]
+        },
+        "gradient": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "maxLength": 16,
+              "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+            },
+            "to": {
+              "type": "string",
+              "maxLength": 16,
+              "pattern": "^(?:#[0-9A-Fa-f]{3,4}|#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?|none|transparent|black|white)$"
+            },
+            "angle": {
+              "type": "number",
+              "minimum": -1000000,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        "shadow": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "identifier": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1000000,
+        "maximum": 1000000
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "element": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/rect"
+        },
+        {
+          "$ref": "#/definitions/ellipse"
+        },
+        {
+          "$ref": "#/definitions/block"
+        },
+        {
+          "$ref": "#/definitions/text"
+        },
+        {
+          "$ref": "#/definitions/group"
+        },
+        {
+          "$ref": "#/definitions/polyline"
+        },
+        {
+          "$ref": "#/definitions/polygon"
+        },
+        {
+          "$ref": "#/definitions/arrow"
+        },
+        {
+          "$ref": "#/definitions/path"
+        },
+        {
+          "$ref": "#/definitions/image"
+        }
+      ]
+    },
+    "rect": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "rect"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "ellipse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "ellipse"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "block"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "text"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 65536
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "group"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/element"
+          },
+          "minItems": 1,
+          "maxItems": 20000
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "polyline": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "polyline"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/point"
+          },
+          "minItems": 2,
+          "maxItems": 20000
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "polygon": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "polygon"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/point"
+          },
+          "minItems": 3,
+          "maxItems": 20000
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "arrow": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "arrow"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "from": {
+          "$ref": "#/definitions/identifier"
+        },
+        "to": {
+          "$ref": "#/definitions/identifier"
+        },
+        "fromAnchor": {
+          "enum": [
+            "auto",
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "center"
+          ]
+        },
+        "toAnchor": {
+          "enum": [
+            "auto",
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "center"
+          ]
+        },
+        "head": {
+          "type": "boolean"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/point"
+          },
+          "minItems": 0,
+          "maxItems": 20000
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "path"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "viewWidth": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "viewHeight": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "d": {
+          "type": "string",
+          "maxLength": 500000,
+          "pattern": "^[Mm][MmLlHhVvCcSsQqTtAaZzEe0-9,.+ \\t\\n\\r-]+$"
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "d",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/identifier"
+        },
+        "type": {
+          "const": "image"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "x": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "w": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "h": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 100000
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "src": {
+          "type": "string",
+          "maxLength": 24000000,
+          "pattern": "^data:image/(?:png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$"
+        },
+        "style": {
+          "$ref": "#/definitions/style"
+        },
+        "styleRef": {
+          "$ref": "#/definitions/identifier"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "component": {
+              "type": "object",
+              "required": [
+                "kind",
+                "params"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,127}$",
+                  "description": "公式 formula 及科研组件类型，扩展时保留可编辑的 children"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "组件参数。输入表格 data 保留 CSV 或 TSV 文本，demo 表示示意数据。"
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "w",
+        "h",
+        "src"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

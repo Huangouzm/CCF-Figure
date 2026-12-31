@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "canvas": { "width": 360, "height": 128 },
+  "elements": [
+    { "id": "input", "type": "block", "x": 24, "y": 36, "text": "Input" },
+    { "id": "output", "type": "block", "x": 216, "y": 36, "text": "Output" },
+    { "id": "flow", "type": "arrow", "from": "input", "to": "output" }
+  ]
+}

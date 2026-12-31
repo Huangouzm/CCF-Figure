@@ -1,0 +1,1737 @@
+{
+  "version": "1.0",
+  "name": "Transformer · Model Architecture",
+  "canvas": {
+    "width": 908,
+    "height": 1134,
+    "background": "#ffffff"
+  },
+  "theme": {
+    "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif",
+    "fontWeight": 300,
+    "fontSize": 25.8,
+    "stroke": "#000000",
+    "color": "#000000",
+    "strokeWidth": 4.35,
+    "radius": 6
+  },
+  "meta": {
+    "source": "Vaswani et al. · Attention Is All You Need · NeurIPS 2017 · Figure 1 · 可编辑重绘",
+    "description": "Transformer encoder and decoder. Three attention ports are attached to each attention module.",
+    "paper": "https://arxiv.org/abs/1706.03762"
+  },
+  "styles": {
+    "embedding": {
+      "fill": "#f7e1e1"
+    },
+    "attention": {
+      "fill": "#fae3c0"
+    },
+    "normalization": {
+      "fill": "#f2f4c6"
+    },
+    "feed": {
+      "fill": "#c9e7f5"
+    },
+    "linear": {
+      "fill": "#dcdfee"
+    },
+    "softmax": {
+      "fill": "#d1e6d1"
+    },
+    "stack": {
+      "fill": "#f3f3f4",
+      "radius": 24
+    },
+    "connector": {
+      "strokeWidth": 3.85
+    },
+    "caption": {
+      "fontSize": 30
+    },
+    "operator": {
+      "fill": "#ffffff",
+      "strokeWidth": 2.6
+    },
+    "symbol": {
+      "strokeWidth": 2.6,
+      "fill": "none"
+    }
+  },
+  "elements": [
+    {
+      "id": "encoder",
+      "name": "Encoder",
+      "type": "group",
+      "x": 36,
+      "y": 405,
+      "w": 378,
+      "h": 690,
+      "meta": {
+        "section": true
+      },
+      "children": [
+        {
+          "id": "encoder_stack",
+          "type": "rect",
+          "x": 105.5,
+          "y": 26,
+          "w": 268,
+          "h": 389,
+          "styleRef": "stack",
+          "meta": {
+            "background": true
+          }
+        },
+        {
+          "id": "encoder_repeat",
+          "type": "text",
+          "x": 23,
+          "y": 213,
+          "w": 73,
+          "h": 42,
+          "text": "N×",
+          "styleRef": "caption"
+        },
+        {
+          "id": "inputs",
+          "type": "text",
+          "x": 182,
+          "y": 641,
+          "w": 161,
+          "h": 52,
+          "text": "Inputs",
+          "styleRef": "caption"
+        },
+        {
+          "id": "input_embedding",
+          "type": "block",
+          "x": 172.5,
+          "y": 513.5,
+          "w": 180,
+          "h": 72,
+          "text": "Input\nEmbedding",
+          "styleRef": "embedding"
+        },
+        {
+          "id": "encoder_position_label",
+          "type": "text",
+          "x": 1.5,
+          "y": 424.5,
+          "w": 160,
+          "h": 83,
+          "text": "Positional\nEncoding",
+          "styleRef": "caption"
+        },
+        {
+          "id": "encoder_position",
+          "name": "Sinusoid",
+          "type": "group",
+          "x": 163.5,
+          "y": 439.79999999999995,
+          "w": 57,
+          "h": 57,
+          "children": [
+            {
+              "id": "encoder_position_ring",
+              "type": "ellipse",
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 57,
+              "styleRef": "operator"
+            },
+            {
+              "id": "encoder_position_wave",
+              "type": "path",
+              "x": 0,
+              "y": 14.5,
+              "w": 57,
+              "h": 28,
+              "d": "M0 14C0 -4 28.5 -5 28.5 14C28.5 33 57 32 57 14",
+              "styleRef": "symbol"
+            }
+          ]
+        },
+        {
+          "id": "encoder_sum",
+          "name": "Add position",
+          "type": "group",
+          "x": 249.3,
+          "y": 455.0999999999999,
+          "w": 26.4,
+          "h": 26.4,
+          "children": [
+            {
+              "id": "encoder_sum_ring",
+              "type": "ellipse",
+              "x": 0,
+              "y": 0,
+              "w": 26.4,
+              "h": 26.4,
+              "styleRef": "operator"
+            },
+            {
+              "id": "encoder_sum_mark",
+              "type": "path",
+              "x": 3.1999999999999886,
+              "y": 3.2000000000000455,
+              "w": 20,
+              "h": 20,
+              "d": "M10 0V20 M0 10H20",
+              "style": {
+                "strokeWidth": 2.15
+              }
+            }
+          ]
+        },
+        {
+          "id": "self_attention",
+          "name": "Multi-Head Attention",
+          "type": "group",
+          "x": 172.5,
+          "y": 272.5,
+          "w": 180,
+          "h": 72,
+          "children": [
+            {
+              "id": "self_attention_label",
+              "type": "block",
+              "x": 0,
+              "y": 0,
+              "w": 180,
+              "h": 72,
+              "text": "Multi-Head\nAttention",
+              "styleRef": "attention"
+            },
+            {
+              "id": "self_attention_left",
+              "type": "rect",
+              "x": 23,
+              "y": 71,
+              "w": 2,
+              "h": 1,
+              "hidden": true
+            },
+            {
+              "id": "self_attention_right",
+              "type": "rect",
+              "x": 155,
+              "y": 71,
+              "w": 2,
+              "h": 1,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "id": "encoder_norm_1",
+          "type": "block",
+          "x": 172.5,
+          "y": 228.5,
+          "w": 180,
+          "h": 33.5,
+          "text": "Add & Norm",
+          "styleRef": "normalization"
+        },
+        {
+          "id": "encoder_ffn",
+          "type": "block",
+          "x": 172.5,
+          "y": 88.5,
+          "w": 180,
+          "h": 72.5,
+          "text": "Feed\nForward",
+          "styleRef": "feed"
+        },
+        {
+          "id": "encoder_norm_2",
+          "type": "block",
+          "x": 172.5,
+          "y": 45,
+          "w": 180,
+          "h": 33.5,
+          "text": "Add & Norm",
+          "styleRef": "normalization"
+        },
+        {
+          "type": "arrow",
+          "id": "source_input",
+          "from": "inputs",
+          "to": "input_embedding",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "source_embedding",
+          "from": "input_embedding",
+          "to": "encoder_sum",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "source_position",
+          "from": "encoder_position",
+          "to": "encoder_sum",
+          "fromAnchor": "right",
+          "toAnchor": "left",
+          "styleRef": "connector",
+          "head": false
+        },
+        {
+          "type": "arrow",
+          "id": "encoder_self_center",
+          "from": "encoder_sum",
+          "to": "self_attention",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "encoder_self_left",
+          "from": "encoder_sum",
+          "to": "self_attention_left",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "points": [
+            [
+              262.5,
+              373
+            ],
+            [
+              210.5,
+              373
+            ],
+            [
+              207.77,
+              372.73
+            ],
+            [
+              205.14,
+              371.93
+            ],
+            [
+              202.72,
+              370.64
+            ],
+            [
+              200.6,
+              368.9
+            ],
+            [
+              198.86,
+              366.78
+            ],
+            [
+              197.57,
+              364.36
+            ],
+            [
+              196.77,
+              361.73
+            ],
+            [
+              196.5,
+              359
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "encoder_self_right",
+          "from": "encoder_sum",
+          "to": "self_attention_right",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "points": [
+            [
+              262.5,
+              373
+            ],
+            [
+              314.5,
+              373
+            ],
+            [
+              317.23,
+              372.73
+            ],
+            [
+              319.86,
+              371.93
+            ],
+            [
+              322.28,
+              370.64
+            ],
+            [
+              324.4,
+              368.9
+            ],
+            [
+              326.14,
+              366.78
+            ],
+            [
+              327.43,
+              364.36
+            ],
+            [
+              328.23,
+              361.73
+            ],
+            [
+              328.5,
+              359
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "encoder_residual_1",
+          "from": "encoder_sum",
+          "to": "encoder_norm_1",
+          "fromAnchor": "top",
+          "toAnchor": "left",
+          "styleRef": "connector",
+          "points": [
+            [
+              262.5,
+              397
+            ],
+            [
+              140.5,
+              397
+            ],
+            [
+              137.38,
+              396.69
+            ],
+            [
+              134.38,
+              395.78
+            ],
+            [
+              131.61,
+              394.3
+            ],
+            [
+              129.19,
+              392.31
+            ],
+            [
+              127.2,
+              389.89
+            ],
+            [
+              125.72,
+              387.12
+            ],
+            [
+              124.81,
+              384.12
+            ],
+            [
+              124.5,
+              381
+            ],
+            [
+              124.5,
+              261.25
+            ],
+            [
+              124.81,
+              258.13
+            ],
+            [
+              125.72,
+              255.13
+            ],
+            [
+              127.2,
+              252.36
+            ],
+            [
+              129.19,
+              249.94
+            ],
+            [
+              131.61,
+              247.95
+            ],
+            [
+              134.38,
+              246.47
+            ],
+            [
+              137.38,
+              245.56
+            ],
+            [
+              140.5,
+              245.25
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "self_normalize",
+          "from": "self_attention",
+          "to": "encoder_norm_1",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "head": false
+        },
+        {
+          "type": "arrow",
+          "id": "feed_encoder",
+          "from": "encoder_norm_1",
+          "to": "encoder_ffn",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "feed_normalize",
+          "from": "encoder_ffn",
+          "to": "encoder_norm_2",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "head": false
+        },
+        {
+          "type": "arrow",
+          "id": "encoder_residual_2",
+          "from": "encoder_norm_1",
+          "to": "encoder_norm_2",
+          "fromAnchor": "top",
+          "toAnchor": "left",
+          "styleRef": "connector",
+          "points": [
+            [
+              262.5,
+              195.5
+            ],
+            [
+              140.5,
+              195.5
+            ],
+            [
+              137.38,
+              195.19
+            ],
+            [
+              134.38,
+              194.28
+            ],
+            [
+              131.61,
+              192.8
+            ],
+            [
+              129.19,
+              190.81
+            ],
+            [
+              127.2,
+              188.39
+            ],
+            [
+              125.72,
+              185.62
+            ],
+            [
+              124.81,
+              182.62
+            ],
+            [
+              124.5,
+              179.5
+            ],
+            [
+              124.5,
+              77.75
+            ],
+            [
+              124.81,
+              74.63
+            ],
+            [
+              125.72,
+              71.63
+            ],
+            [
+              127.2,
+              68.86
+            ],
+            [
+              129.19,
+              66.44
+            ],
+            [
+              131.61,
+              64.45
+            ],
+            [
+              134.38,
+              62.97
+            ],
+            [
+              137.38,
+              62.06
+            ],
+            [
+              140.5,
+              61.75
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decoder",
+      "name": "Decoder",
+      "type": "group",
+      "x": 454,
+      "y": 8,
+      "w": 370,
+      "h": 1121,
+      "meta": {
+        "section": true
+      },
+      "children": [
+        {
+          "id": "decoder_stack",
+          "type": "rect",
+          "x": 3.5,
+          "y": 240.5,
+          "w": 263,
+          "h": 571.5,
+          "styleRef": "stack",
+          "meta": {
+            "background": true
+          }
+        },
+        {
+          "id": "decoder_repeat",
+          "type": "text",
+          "x": 274,
+          "y": 516,
+          "w": 73,
+          "h": 42,
+          "text": "N×",
+          "styleRef": "caption"
+        },
+        {
+          "id": "outputs",
+          "type": "text",
+          "x": -1,
+          "y": 1038,
+          "w": 230,
+          "h": 88,
+          "text": "Outputs\n(shifted right)",
+          "styleRef": "caption"
+        },
+        {
+          "id": "output_embedding",
+          "type": "block",
+          "x": 24,
+          "y": 910.5,
+          "w": 180,
+          "h": 72,
+          "text": "Output\nEmbedding",
+          "styleRef": "embedding"
+        },
+        {
+          "id": "decoder_position_label",
+          "type": "text",
+          "x": 215,
+          "y": 827.5,
+          "w": 160,
+          "h": 83,
+          "text": "Positional\nEncoding",
+          "styleRef": "caption"
+        },
+        {
+          "id": "decoder_position",
+          "name": "Sinusoid",
+          "type": "group",
+          "x": 155,
+          "y": 840.7,
+          "w": 57,
+          "h": 57,
+          "children": [
+            {
+              "id": "decoder_position_ring",
+              "type": "ellipse",
+              "x": 0,
+              "y": 0,
+              "w": 57,
+              "h": 57,
+              "styleRef": "operator"
+            },
+            {
+              "id": "decoder_position_wave",
+              "type": "path",
+              "x": 0,
+              "y": 14.5,
+              "w": 57,
+              "h": 28,
+              "d": "M0 14C0 -4 28.5 -5 28.5 14C28.5 33 57 32 57 14",
+              "styleRef": "symbol"
+            }
+          ]
+        },
+        {
+          "id": "decoder_sum",
+          "name": "Add position",
+          "type": "group",
+          "x": 100.79999999999995,
+          "y": 856,
+          "w": 26.4,
+          "h": 26.4,
+          "children": [
+            {
+              "id": "decoder_sum_ring",
+              "type": "ellipse",
+              "x": 0,
+              "y": 0,
+              "w": 26.4,
+              "h": 26.4,
+              "styleRef": "operator"
+            },
+            {
+              "id": "decoder_sum_mark",
+              "type": "path",
+              "x": 3.2000000000000455,
+              "y": 3.2000000000000455,
+              "w": 20,
+              "h": 20,
+              "d": "M10 0V20 M0 10H20",
+              "style": {
+                "strokeWidth": 2.15
+              }
+            }
+          ]
+        },
+        {
+          "id": "masked_attention",
+          "name": "Masked Multi-Head Attention",
+          "type": "group",
+          "x": 24,
+          "y": 640.5,
+          "w": 180,
+          "h": 101,
+          "children": [
+            {
+              "id": "masked_attention_label",
+              "type": "block",
+              "x": 0,
+              "y": 0,
+              "w": 180,
+              "h": 101,
+              "text": "Masked\nMulti-Head\nAttention",
+              "styleRef": "attention"
+            },
+            {
+              "id": "masked_attention_left",
+              "type": "rect",
+              "x": 23,
+              "y": 100,
+              "w": 2,
+              "h": 1,
+              "hidden": true
+            },
+            {
+              "id": "masked_attention_right",
+              "type": "rect",
+              "x": 155,
+              "y": 100,
+              "w": 2,
+              "h": 1,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "id": "decoder_norm_1",
+          "type": "block",
+          "x": 24,
+          "y": 595.5,
+          "w": 180,
+          "h": 33.5,
+          "text": "Add & Norm",
+          "styleRef": "normalization"
+        },
+        {
+          "id": "cross_attention",
+          "name": "Multi-Head Attention",
+          "type": "group",
+          "x": 24,
+          "y": 458,
+          "w": 180,
+          "h": 72,
+          "children": [
+            {
+              "id": "cross_attention_label",
+              "type": "block",
+              "x": 0,
+              "y": 0,
+              "w": 180,
+              "h": 72,
+              "text": "Multi-Head\nAttention",
+              "styleRef": "attention"
+            },
+            {
+              "id": "cross_attention_left",
+              "type": "rect",
+              "x": 23,
+              "y": 71,
+              "w": 2,
+              "h": 1,
+              "hidden": true
+            },
+            {
+              "id": "cross_attention_right",
+              "type": "rect",
+              "x": 155,
+              "y": 71,
+              "w": 2,
+              "h": 1,
+              "hidden": true
+            }
+          ]
+        },
+        {
+          "id": "decoder_norm_2",
+          "type": "block",
+          "x": 24,
+          "y": 413,
+          "w": 180,
+          "h": 33.5,
+          "text": "Add & Norm",
+          "styleRef": "normalization"
+        },
+        {
+          "id": "decoder_ffn",
+          "type": "block",
+          "x": 24,
+          "y": 302.5,
+          "w": 180,
+          "h": 72,
+          "text": "Feed\nForward",
+          "styleRef": "feed"
+        },
+        {
+          "id": "decoder_norm_3",
+          "type": "block",
+          "x": 24,
+          "y": 256.5,
+          "w": 180,
+          "h": 33.5,
+          "text": "Add & Norm",
+          "styleRef": "normalization"
+        },
+        {
+          "id": "linear",
+          "type": "block",
+          "x": 24,
+          "y": 179,
+          "w": 180,
+          "h": 33.5,
+          "text": "Linear",
+          "styleRef": "linear"
+        },
+        {
+          "id": "softmax",
+          "type": "block",
+          "x": 24,
+          "y": 109,
+          "w": 180,
+          "h": 33.5,
+          "text": "Softmax",
+          "styleRef": "softmax"
+        },
+        {
+          "id": "probabilities",
+          "type": "text",
+          "x": -8,
+          "y": 1.5,
+          "w": 244,
+          "h": 72,
+          "text": "Output\nProbabilities",
+          "styleRef": "caption"
+        },
+        {
+          "type": "arrow",
+          "id": "target_input",
+          "from": "outputs",
+          "to": "output_embedding",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "target_embedding",
+          "from": "output_embedding",
+          "to": "decoder_sum",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "target_position",
+          "from": "decoder_position",
+          "to": "decoder_sum",
+          "fromAnchor": "left",
+          "toAnchor": "right",
+          "styleRef": "connector",
+          "head": false
+        },
+        {
+          "type": "arrow",
+          "id": "decoder_self_center",
+          "from": "decoder_sum",
+          "to": "masked_attention",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "decoder_self_left",
+          "from": "decoder_sum",
+          "to": "masked_attention_left",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "points": [
+            [
+              114,
+              770
+            ],
+            [
+              62,
+              770
+            ],
+            [
+              59.27,
+              769.73
+            ],
+            [
+              56.64,
+              768.93
+            ],
+            [
+              54.22,
+              767.64
+            ],
+            [
+              52.1,
+              765.9
+            ],
+            [
+              50.36,
+              763.78
+            ],
+            [
+              49.07,
+              761.36
+            ],
+            [
+              48.27,
+              758.73
+            ],
+            [
+              48,
+              756
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "decoder_self_right",
+          "from": "decoder_sum",
+          "to": "masked_attention_right",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "points": [
+            [
+              114,
+              770
+            ],
+            [
+              166,
+              770
+            ],
+            [
+              168.73,
+              769.73
+            ],
+            [
+              171.36,
+              768.93
+            ],
+            [
+              173.78,
+              767.64
+            ],
+            [
+              175.9,
+              765.9
+            ],
+            [
+              177.64,
+              763.78
+            ],
+            [
+              178.93,
+              761.36
+            ],
+            [
+              179.73,
+              758.73
+            ],
+            [
+              180,
+              756
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "decoder_residual_1",
+          "from": "decoder_sum",
+          "to": "decoder_norm_1",
+          "fromAnchor": "top",
+          "toAnchor": "right",
+          "styleRef": "connector",
+          "points": [
+            [
+              114,
+              794.5
+            ],
+            [
+              231,
+              794.5
+            ],
+            [
+              234.12,
+              794.19
+            ],
+            [
+              237.12,
+              793.28
+            ],
+            [
+              239.89,
+              791.8
+            ],
+            [
+              242.31,
+              789.81
+            ],
+            [
+              244.3,
+              787.39
+            ],
+            [
+              245.78,
+              784.62
+            ],
+            [
+              246.69,
+              781.62
+            ],
+            [
+              247,
+              778.5
+            ],
+            [
+              247,
+              628.25
+            ],
+            [
+              246.69,
+              625.13
+            ],
+            [
+              245.78,
+              622.13
+            ],
+            [
+              244.3,
+              619.36
+            ],
+            [
+              242.31,
+              616.94
+            ],
+            [
+              239.89,
+              614.95
+            ],
+            [
+              237.12,
+              613.47
+            ],
+            [
+              234.12,
+              612.56
+            ],
+            [
+              231,
+              612.25
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "masked_normalize",
+          "from": "masked_attention",
+          "to": "decoder_norm_1",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "head": false
+        },
+        {
+          "type": "arrow",
+          "id": "cross_query",
+          "from": "decoder_norm_1",
+          "to": "cross_attention_right",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "points": [
+            [
+              114,
+              576.5
+            ],
+            [
+              114.31,
+              573.38
+            ],
+            [
+              115.22,
+              570.38
+            ],
+            [
+              116.7,
+              567.61
+            ],
+            [
+              118.69,
+              565.19
+            ],
+            [
+              121.11,
+              563.2
+            ],
+            [
+              123.88,
+              561.72
+            ],
+            [
+              126.88,
+              560.81
+            ],
+            [
+              130,
+              560.5
+            ],
+            [
+              164,
+              560.5
+            ],
+            [
+              167.12,
+              560.19
+            ],
+            [
+              170.12,
+              559.28
+            ],
+            [
+              172.89,
+              557.8
+            ],
+            [
+              175.31,
+              555.81
+            ],
+            [
+              177.3,
+              553.39
+            ],
+            [
+              178.78,
+              550.62
+            ],
+            [
+              179.69,
+              547.62
+            ],
+            [
+              180,
+              544.5
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "decoder_residual_2",
+          "from": "decoder_norm_1",
+          "to": "decoder_norm_2",
+          "fromAnchor": "top",
+          "toAnchor": "right",
+          "styleRef": "connector",
+          "points": [
+            [
+              114,
+              581
+            ],
+            [
+              231,
+              581
+            ],
+            [
+              234.12,
+              580.69
+            ],
+            [
+              237.12,
+              579.78
+            ],
+            [
+              239.89,
+              578.3
+            ],
+            [
+              242.31,
+              576.31
+            ],
+            [
+              244.3,
+              573.89
+            ],
+            [
+              245.78,
+              571.12
+            ],
+            [
+              246.69,
+              568.12
+            ],
+            [
+              247,
+              565
+            ],
+            [
+              247,
+              445.75
+            ],
+            [
+              246.69,
+              442.63
+            ],
+            [
+              245.78,
+              439.63
+            ],
+            [
+              244.3,
+              436.86
+            ],
+            [
+              242.31,
+              434.44
+            ],
+            [
+              239.89,
+              432.45
+            ],
+            [
+              237.12,
+              430.97
+            ],
+            [
+              234.12,
+              430.06
+            ],
+            [
+              231,
+              429.75
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "cross_normalize",
+          "from": "cross_attention",
+          "to": "decoder_norm_2",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "head": false
+        },
+        {
+          "type": "arrow",
+          "id": "feed_decoder",
+          "from": "decoder_norm_2",
+          "to": "decoder_ffn",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "decoder_normalize",
+          "from": "decoder_ffn",
+          "to": "decoder_norm_3",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector",
+          "head": false
+        },
+        {
+          "type": "arrow",
+          "id": "decoder_residual_3",
+          "from": "decoder_norm_2",
+          "to": "decoder_norm_3",
+          "fromAnchor": "top",
+          "toAnchor": "right",
+          "styleRef": "connector",
+          "points": [
+            [
+              114,
+              402
+            ],
+            [
+              231,
+              402
+            ],
+            [
+              234.12,
+              401.69
+            ],
+            [
+              237.12,
+              400.78
+            ],
+            [
+              239.89,
+              399.3
+            ],
+            [
+              242.31,
+              397.31
+            ],
+            [
+              244.3,
+              394.89
+            ],
+            [
+              245.78,
+              392.12
+            ],
+            [
+              246.69,
+              389.12
+            ],
+            [
+              247,
+              386
+            ],
+            [
+              247,
+              289.25
+            ],
+            [
+              246.69,
+              286.13
+            ],
+            [
+              245.78,
+              283.13
+            ],
+            [
+              244.3,
+              280.36
+            ],
+            [
+              242.31,
+              277.94
+            ],
+            [
+              239.89,
+              275.95
+            ],
+            [
+              237.12,
+              274.47
+            ],
+            [
+              234.12,
+              273.56
+            ],
+            [
+              231,
+              273.25
+            ]
+          ]
+        },
+        {
+          "type": "arrow",
+          "id": "projection",
+          "from": "decoder_norm_3",
+          "to": "linear",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "to_softmax",
+          "from": "linear",
+          "to": "softmax",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        },
+        {
+          "type": "arrow",
+          "id": "prediction",
+          "from": "softmax",
+          "to": "probabilities",
+          "fromAnchor": "top",
+          "toAnchor": "bottom",
+          "styleRef": "connector"
+        }
+      ]
+    },
+    {
+      "type": "arrow",
+      "id": "cross_value",
+      "from": "encoder_norm_2",
+      "to": "cross_attention_left",
+      "fromAnchor": "top",
+      "toAnchor": "bottom",
+      "styleRef": "connector",
+      "points": [
+        [
+          298.5,
+          423.5
+        ],
+        [
+          298.81,
+          420.38
+        ],
+        [
+          299.72,
+          417.38
+        ],
+        [
+          301.2,
+          414.61
+        ],
+        [
+          303.19,
+          412.19
+        ],
+        [
+          305.61,
+          410.2
+        ],
+        [
+          308.38,
+          408.72
+        ],
+        [
+          311.38,
+          407.81
+        ],
+        [
+          314.5,
+          407.5
+        ],
+        [
+          418,
+          407.5
+        ],
+        [
+          421.12,
+          407.81
+        ],
+        [
+          424.12,
+          408.72
+        ],
+        [
+          426.89,
+          410.2
+        ],
+        [
+          429.31,
+          412.19
+        ],
+        [
+          431.3,
+          414.61
+        ],
+        [
+          432.78,
+          417.38
+        ],
+        [
+          433.69,
+          420.38
+        ],
+        [
+          434,
+          423.5
+        ],
+        [
+          434,
+          553
+        ],
+        [
+          434.31,
+          556.12
+        ],
+        [
+          435.22,
+          559.12
+        ],
+        [
+          436.7,
+          561.89
+        ],
+        [
+          438.69,
+          564.31
+        ],
+        [
+          441.11,
+          566.3
+        ],
+        [
+          443.88,
+          567.78
+        ],
+        [
+          446.88,
+          568.69
+        ],
+        [
+          450,
+          569
+        ],
+        [
+          486,
+          569
+        ],
+        [
+          489.12,
+          568.69
+        ],
+        [
+          492.12,
+          567.78
+        ],
+        [
+          494.89,
+          566.3
+        ],
+        [
+          497.31,
+          564.31
+        ],
+        [
+          499.3,
+          561.89
+        ],
+        [
+          500.78,
+          559.12
+        ],
+        [
+          501.69,
+          556.12
+        ],
+        [
+          502,
+          553
+        ]
+      ]
+    },
+    {
+      "type": "arrow",
+      "id": "cross_key",
+      "from": "encoder_norm_2",
+      "to": "cross_attention",
+      "fromAnchor": "top",
+      "toAnchor": "bottom",
+      "styleRef": "connector",
+      "points": [
+        [
+          298.5,
+          423.5
+        ],
+        [
+          298.81,
+          420.38
+        ],
+        [
+          299.72,
+          417.38
+        ],
+        [
+          301.2,
+          414.61
+        ],
+        [
+          303.19,
+          412.19
+        ],
+        [
+          305.61,
+          410.2
+        ],
+        [
+          308.38,
+          408.72
+        ],
+        [
+          311.38,
+          407.81
+        ],
+        [
+          314.5,
+          407.5
+        ],
+        [
+          418,
+          407.5
+        ],
+        [
+          421.12,
+          407.81
+        ],
+        [
+          424.12,
+          408.72
+        ],
+        [
+          426.89,
+          410.2
+        ],
+        [
+          429.31,
+          412.19
+        ],
+        [
+          431.3,
+          414.61
+        ],
+        [
+          432.78,
+          417.38
+        ],
+        [
+          433.69,
+          420.38
+        ],
+        [
+          434,
+          423.5
+        ],
+        [
+          434,
+          553
+        ],
+        [
+          434.31,
+          556.12
+        ],
+        [
+          435.22,
+          559.12
+        ],
+        [
+          436.7,
+          561.89
+        ],
+        [
+          438.69,
+          564.31
+        ],
+        [
+          441.11,
+          566.3
+        ],
+        [
+          443.88,
+          567.78
+        ],
+        [
+          446.88,
+          568.69
+        ],
+        [
+          450,
+          569
+        ],
+        [
+          552,
+          569
+        ],
+        [
+          555.12,
+          568.69
+        ],
+        [
+          558.12,
+          567.78
+        ],
+        [
+          560.89,
+          566.3
+        ],
+        [
+          563.31,
+          564.31
+        ],
+        [
+          565.3,
+          561.89
+        ],
+        [
+          566.78,
+          559.12
+        ],
+        [
+          567.69,
+          556.12
+        ],
+        [
+          568,
+          553
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "version": "1.0",
+  "name": "Dual-branch encoder",
+  "canvas": {
+    "width": 1080,
+    "height": 560,
+    "background": "#FFFFFF"
+  },
+  "styles": {
+    "localBlock": {
+      "fill": "#FFFFFF",
+      "stroke": "#6252C1",
+      "strokeWidth": 1.8,
+      "radius": 8,
+      "fontSize": 20,
+      "fontWeight": 700,
+      "color": "#6252C1"
+    },
+    "flow": {
+      "stroke": "#465574",
+      "strokeWidth": 2.2
+    },
+    "globalBlock": {
+      "fill": "#FFFFFF",
+      "stroke": "#137D72",
+      "strokeWidth": 1.8,
+      "radius": 8,
+      "fontSize": 20,
+      "fontWeight": 700,
+      "color": "#137D72"
+    }
+  },
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 24,
+      "y": 22,
+      "w": 1032,
+      "h": 50,
+      "text": "Dual-branch encoder",
+      "style": {
+        "fontSize": 30,
+        "color": "#202C47",
+        "fontWeight": 700,
+        "align": "center"
+      }
+    },
+    {
+      "id": "encoder",
+      "type": "group",
+      "x": 192,
+      "y": 94,
+      "w": 558,
+      "h": 420,
+      "name": "Parallel feature extraction",
+      "children": [
+        {
+          "id": "encoder_frame",
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 558,
+          "h": 420,
+          "style": {
+            "fill": "#F9FAFE",
+            "stroke": "#9EAAC3",
+            "strokeWidth": 1.6,
+            "radius": 18,
+            "dash": [
+              7,
+              5
+            ]
+          }
+        },
+        {
+          "id": "encoder_title",
+          "type": "text",
+          "x": 16,
+          "y": 12,
+          "w": 526,
+          "h": 38,
+          "text": "Parallel feature extraction",
+          "style": {
+            "fontSize": 21,
+            "color": "#202C47",
+            "fontWeight": 700,
+            "align": "center"
+          }
+        },
+        {
+          "id": "encoder_local",
+          "type": "group",
+          "x": 34,
+          "y": 64,
+          "w": 490,
+          "h": 150,
+          "name": "Local branch",
+          "children": [
+            {
+              "id": "encoder_local_panel",
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 490,
+              "h": 150,
+              "style": {
+                "fill": "#F3F1FF",
+                "stroke": "#C2BBF3",
+                "strokeWidth": 1.6,
+                "radius": 12
+              }
+            },
+            {
+              "id": "encoder_local_title",
+              "type": "text",
+              "x": 16,
+              "y": 8,
+              "w": 458,
+              "h": 40,
+              "text": "Local branch",
+              "style": {
+                "fontSize": 20,
+                "color": "#6252C1",
+                "fontWeight": 700,
+                "align": "center"
+              }
+            },
+            {
+              "id": "encoder_local_op",
+              "type": "block",
+              "x": 35,
+              "y": 60,
+              "w": 180,
+              "h": 60,
+              "text": "Conv 1D",
+              "styleRef": "localBlock"
+            },
+            {
+              "id": "encoder_local_act",
+              "type": "block",
+              "x": 275,
+              "y": 60,
+              "w": 180,
+              "h": 60,
+              "text": "GELU",
+              "styleRef": "localBlock"
+            },
+            {
+              "id": "encoder_local_flow",
+              "type": "arrow",
+              "from": "encoder_local_op",
+              "to": "encoder_local_act",
+              "fromAnchor": "right",
+              "toAnchor": "left",
+              "styleRef": "flow"
+            }
+          ]
+        },
+        {
+          "id": "encoder_global",
+          "type": "group",
+          "x": 34,
+          "y": 242,
+          "w": 490,
+          "h": 150,
+          "name": "Global branch",
+          "children": [
+            {
+              "id": "encoder_global_panel",
+              "type": "rect",
+              "x": 0,
+              "y": 0,
+              "w": 490,
+              "h": 150,
+              "style": {
+                "fill": "#EAF9F5",
+                "stroke": "#8BD0C4",
+                "strokeWidth": 1.6,
+                "radius": 12
+              }
+            },
+            {
+              "id": "encoder_global_title",
+              "type": "text",
+              "x": 16,
+              "y": 8,
+              "w": 458,
+              "h": 40,
+              "text": "Global branch",
+              "style": {
+                "fontSize": 20,
+                "color": "#137D72",
+                "fontWeight": 700,
+                "align": "center"
+              }
+            },
+            {
+              "id": "encoder_global_op",
+              "type": "block",
+              "x": 35,
+              "y": 60,
+              "w": 180,
+              "h": 60,
+              "text": "Self-attention",
+              "styleRef": "globalBlock"
+            },
+            {
+              "id": "encoder_global_act",
+              "type": "block",
+              "x": 275,
+              "y": 60,
+              "w": 180,
+              "h": 60,
+              "text": "LayerNorm",
+              "styleRef": "globalBlock"
+            },
+            {
+              "id": "encoder_global_flow",
+              "type": "arrow",
+              "from": "encoder_global_op",
+              "to": "encoder_global_act",
+              "fromAnchor": "right",
+              "toAnchor": "left",
+              "styleRef": "flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "input",
+      "type": "block",
+      "x": 24,
+      "y": 300,
+      "w": 118,
+      "h": 74,
+      "text": "Input",
+      "style": {
+        "fill": "#EFF5FF",
+        "stroke": "#3564B4",
+        "strokeWidth": 1.8,
+        "radius": 12,
+        "fontSize": 20,
+        "fontWeight": 700,
+        "color": "#3564B4"
+      }
+    },
+    {
+      "id": "fusion",
+      "type": "block",
+      "x": 804,
+      "y": 300,
+      "w": 106,
+      "h": 74,
+      "text": "Fuse",
+      "style": {
+        "fill": "#FFF4E6",
+        "stroke": "#B4601F",
+        "strokeWidth": 1.8,
+        "radius": 12,
+        "fontSize": 20,
+        "fontWeight": 700,
+        "color": "#B4601F"
+      }
+    },
+    {
+      "id": "output",
+      "type": "block",
+      "x": 954,
+      "y": 300,
+      "w": 102,
+      "h": 74,
+      "text": "Output",
+      "style": {
+        "fill": "#EFF5FF",
+        "stroke": "#3564B4",
+        "strokeWidth": 1.8,
+        "radius": 12,
+        "fontSize": 20,
+        "fontWeight": 700,
+        "color": "#3564B4"
+      }
+    },
+    {
+      "id": "input_to_encoder_local_op",
+      "type": "arrow",
+      "from": "input",
+      "to": "encoder_local_op",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "points": [
+        [
+          168,
+          337
+        ],
+        [
+          168,
+          248
+        ]
+      ],
+      "styleRef": "flow"
+    },
+    {
+      "id": "encoder_local_act_to_fusion",
+      "type": "arrow",
+      "from": "encoder_local_act",
+      "to": "fusion",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "points": [
+        [
+          778,
+          248
+        ],
+        [
+          778,
+          337
+        ]
+      ],
+      "styleRef": "flow"
+    },
+    {
+      "id": "input_to_encoder_global_op",
+      "type": "arrow",
+      "from": "input",
+      "to": "encoder_global_op",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "points": [
+        [
+          168,
+          337
+        ],
+        [
+          168,
+          426
+        ]
+      ],
+      "styleRef": "flow"
+    },
+    {
+      "id": "encoder_global_act_to_fusion",
+      "type": "arrow",
+      "from": "encoder_global_act",
+      "to": "fusion",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "points": [
+        [
+          778,
+          426
+        ],
+        [
+          778,
+          337
+        ]
+      ],
+      "styleRef": "flow"
+    },
+    {
+      "id": "fusion_to_output",
+      "type": "arrow",
+      "from": "fusion",
+      "to": "output",
+      "fromAnchor": "right",
+      "toAnchor": "left",
+      "styleRef": "flow"
+    }
+  ]
+}

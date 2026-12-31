@@ -1,0 +1,9 @@
+{
+  "version":"1.0",
+  "canvas":{"width":400,"height":120},
+  "elements":[
+    {"id":"in","type":"block","x":20,"y":32,"text":"X"},
+    {"id":"out","type":"block","x":250,"y":32,"text":"Y"},
+    {"id":"edge","type":"arrow","from":"in","to":"missing"}
+  ]
+}
